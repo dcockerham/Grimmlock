@@ -1,0 +1,236 @@
+[gd_scene load_steps=42 format=3 uid="uid://g3veb707oks3"]
+
+[ext_resource type="Script" uid="uid://bmnqcrp8ft7cm" path="res://Scripts/IsometricCharacterRenderer.cs" id="1_di1a3"]
+[ext_resource type="Texture2D" uid="uid://cbqocfqtvri2e" path="res://Art/WitchAnimations/witch static00.png" id="2_rx4b5"]
+[ext_resource type="Texture2D" uid="uid://3yf3irs0cba5" path="res://Art/WitchAnimations/witch run E00.png" id="3_rf8il"]
+[ext_resource type="Texture2D" uid="uid://bpt6i1ireiw8l" path="res://Art/WitchAnimations/witch run E01.png" id="4_j1w2q"]
+[ext_resource type="Texture2D" uid="uid://bh8t8hfsqkitp" path="res://Art/WitchAnimations/witch run E02.png" id="5_344cn"]
+[ext_resource type="Texture2D" uid="uid://8tl7ug2w10xf" path="res://Art/WitchAnimations/witch run E03.png" id="6_lv1lk"]
+[ext_resource type="Texture2D" uid="uid://ba00air4ecfk5" path="res://Art/WitchAnimations/witch run E04.png" id="7_dsj7h"]
+[ext_resource type="Texture2D" uid="uid://c7cg1wa0mc7qi" path="res://Art/WitchAnimations/witch run E05.png" id="8_d6f65"]
+[ext_resource type="Texture2D" uid="uid://clrod5nlclj1l" path="res://Art/WitchAnimations/witch run N00.png" id="9_b3fie"]
+[ext_resource type="Texture2D" uid="uid://br65w1njcxdy1" path="res://Art/WitchAnimations/witch run N01.png" id="10_3qecs"]
+[ext_resource type="Texture2D" uid="uid://va6wc1x12p5q" path="res://Art/WitchAnimations/witch run N02.png" id="11_w6fu4"]
+[ext_resource type="Texture2D" uid="uid://lyjo1p4cf5o6" path="res://Art/WitchAnimations/witch run N03.png" id="12_nuo5b"]
+[ext_resource type="Texture2D" uid="uid://16i1478763ht" path="res://Art/WitchAnimations/witch run N04.png" id="13_xmtoo"]
+[ext_resource type="Texture2D" uid="uid://dmyulw0ffh7hb" path="res://Art/WitchAnimations/witch run N05.png" id="14_1tk24"]
+[ext_resource type="Texture2D" uid="uid://pt1gcnct7lm3" path="res://Art/WitchAnimations/witch run NE00.png" id="15_wrceo"]
+[ext_resource type="Texture2D" uid="uid://08serwoivfsr" path="res://Art/WitchAnimations/witch run NE01.png" id="16_5cmkx"]
+[ext_resource type="Texture2D" uid="uid://5jy013das7h0" path="res://Art/WitchAnimations/witch run NE02.png" id="17_b8n2i"]
+[ext_resource type="Texture2D" uid="uid://badqu18h6v4p4" path="res://Art/WitchAnimations/witch run NE03.png" id="18_nf6hx"]
+[ext_resource type="Texture2D" uid="uid://cq22eqdefd7yf" path="res://Art/WitchAnimations/witch run NE04.png" id="19_yv3cj"]
+[ext_resource type="Texture2D" uid="uid://d0ex5e0bavraf" path="res://Art/WitchAnimations/witch run NE05.png" id="20_x8b4b"]
+[ext_resource type="Texture2D" uid="uid://dbpwlb4vwkkw" path="res://Art/WitchAnimations/witch run S00.png" id="21_uqavs"]
+[ext_resource type="Texture2D" uid="uid://dd56tbbwm38jb" path="res://Art/WitchAnimations/witch run S01.png" id="22_frr24"]
+[ext_resource type="Texture2D" uid="uid://dms4a0nsrkdye" path="res://Art/WitchAnimations/witch run S02.png" id="23_xrua7"]
+[ext_resource type="Texture2D" uid="uid://c8tq3oqwoysi2" path="res://Art/WitchAnimations/witch run S03.png" id="24_ylj70"]
+[ext_resource type="Texture2D" uid="uid://b6wku0omagyni" path="res://Art/WitchAnimations/witch run S04.png" id="25_k8jia"]
+[ext_resource type="Texture2D" uid="uid://bf8aijqntea5j" path="res://Art/WitchAnimations/witch run S05.png" id="26_25l5q"]
+[ext_resource type="Texture2D" uid="uid://bawc5n4dpsred" path="res://Art/WitchAnimations/witch run SE00.png" id="27_edc8g"]
+[ext_resource type="Texture2D" uid="uid://dpnvsw4bb1pu1" path="res://Art/WitchAnimations/witch run SE01.png" id="28_gfknw"]
+[ext_resource type="Texture2D" uid="uid://bsvfw08sl1upw" path="res://Art/WitchAnimations/witch run SE02.png" id="29_1rrp8"]
+[ext_resource type="Texture2D" uid="uid://bmqiayy7lfs4r" path="res://Art/WitchAnimations/witch run SE03.png" id="30_3scai"]
+[ext_resource type="Texture2D" uid="uid://3wacnxxtexwn" path="res://Art/WitchAnimations/witch run SE04.png" id="31_nbk44"]
+[ext_resource type="Texture2D" uid="uid://jftmbh5a5v1t" path="res://Art/WitchAnimations/witch static06.png" id="32_d6f65"]
+[ext_resource type="Texture2D" uid="uid://cfxumigsxa52m" path="res://Art/WitchAnimations/witch run SE05.png" id="32_fq0b7"]
+[ext_resource type="Texture2D" uid="uid://b06duqqs7sm4g" path="res://Art/WitchAnimations/witch static04.png" id="33_b3fie"]
+[ext_resource type="Texture2D" uid="uid://b8wsxqnnwtfjs" path="res://Art/WitchAnimations/witch static05.png" id="34_3qecs"]
+[ext_resource type="Texture2D" uid="uid://bni2jls24kydr" path="res://Art/WitchAnimations/witch static03.png" id="35_w6fu4"]
+[ext_resource type="Texture2D" uid="uid://0rumixhbrb0y" path="res://Art/WitchAnimations/witch static07.png" id="37_nuo5b"]
+[ext_resource type="Texture2D" uid="uid://iw6tcuxpdgs1" path="res://Art/WitchAnimations/witch static01.png" id="38_xmtoo"]
+[ext_resource type="Texture2D" uid="uid://by2wc21u7hjbo" path="res://Art/WitchAnimations/witch static02.png" id="39_1tk24"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n3gaq"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("3_rf8il")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_j1w2q")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_344cn")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_lv1lk")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_dsj7h")
+}, {
+"duration": 0.5,
+"texture": ExtResource("8_d6f65")
+}],
+"loop": true,
+"name": &"run_E",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("9_b3fie")
+}, {
+"duration": 0.5,
+"texture": ExtResource("10_3qecs")
+}, {
+"duration": 0.5,
+"texture": ExtResource("11_w6fu4")
+}, {
+"duration": 0.5,
+"texture": ExtResource("12_nuo5b")
+}, {
+"duration": 0.5,
+"texture": ExtResource("13_xmtoo")
+}, {
+"duration": 0.5,
+"texture": ExtResource("14_1tk24")
+}],
+"loop": true,
+"name": &"run_N",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("15_wrceo")
+}, {
+"duration": 0.5,
+"texture": ExtResource("16_5cmkx")
+}, {
+"duration": 0.5,
+"texture": ExtResource("17_b8n2i")
+}, {
+"duration": 0.5,
+"texture": ExtResource("18_nf6hx")
+}, {
+"duration": 0.5,
+"texture": ExtResource("19_yv3cj")
+}, {
+"duration": 0.5,
+"texture": ExtResource("20_x8b4b")
+}],
+"loop": true,
+"name": &"run_NE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("21_uqavs")
+}, {
+"duration": 0.5,
+"texture": ExtResource("22_frr24")
+}, {
+"duration": 0.5,
+"texture": ExtResource("23_xrua7")
+}, {
+"duration": 0.5,
+"texture": ExtResource("24_ylj70")
+}, {
+"duration": 0.5,
+"texture": ExtResource("25_k8jia")
+}, {
+"duration": 0.5,
+"texture": ExtResource("26_25l5q")
+}],
+"loop": true,
+"name": &"run_S",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("27_edc8g")
+}, {
+"duration": 0.5,
+"texture": ExtResource("28_gfknw")
+}, {
+"duration": 0.5,
+"texture": ExtResource("29_1rrp8")
+}, {
+"duration": 0.5,
+"texture": ExtResource("30_3scai")
+}, {
+"duration": 0.5,
+"texture": ExtResource("31_nbk44")
+}, {
+"duration": 0.5,
+"texture": ExtResource("32_fq0b7")
+}],
+"loop": true,
+"name": &"run_SE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_d6f65")
+}],
+"loop": true,
+"name": &"stand_E",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_b3fie")
+}],
+"loop": true,
+"name": &"stand_N",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_3qecs")
+}],
+"loop": true,
+"name": &"stand_NE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_w6fu4")
+}],
+"loop": true,
+"name": &"stand_NW",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rx4b5")
+}],
+"loop": true,
+"name": &"stand_S",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_nuo5b")
+}],
+"loop": true,
+"name": &"stand_SE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_xmtoo")
+}],
+"loop": true,
+"name": &"stand_SW",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("39_1tk24")
+}],
+"loop": true,
+"name": &"stand_W",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rva77"]
+
+[node name="PlayerWitch" type="CharacterBody2D"]
+script = ExtResource("1_di1a3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_S"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 18)
+shape = SubResource("CircleShape2D_rva77")

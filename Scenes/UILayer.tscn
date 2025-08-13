@@ -1,0 +1,190 @@
+[gd_scene load_steps=9 format=3 uid="uid://dcn17yhu35i02"]
+
+[ext_resource type="Script" uid="uid://cv03b7gh3d6yb" path="res://Scripts/Managers/UIManager.cs" id="1_p1sn2"]
+[ext_resource type="Script" uid="uid://drlop0qcfl2hn" path="res://Scripts/CompassControl.cs" id="1_yrg8w"]
+[ext_resource type="Texture2D" uid="uid://kxd18a3pg0f1" path="res://Art/Square.png" id="2_cfpw8"]
+[ext_resource type="Script" uid="uid://c0jxhcay1rlcs" path="res://TouchJoystick/scripts/touch_screen_joystick.gd" id="2_hwo6m"]
+[ext_resource type="Texture2D" uid="uid://yag4t37ot6ob" path="res://Art/Circle.png" id="4_i83lo"]
+[ext_resource type="Texture2D" uid="uid://bfy3sj6oj2th0" path="res://Art/Triangle.png" id="4_xpv72"]
+[ext_resource type="Script" uid="uid://bd6alrk5krv6r" path="res://Scripts/SkillButton.cs" id="5_cfpw8"]
+
+[sub_resource type="Theme" id="Theme_hwo6m"]
+default_font_size = 30
+
+[node name="UILayer" type="CanvasLayer"]
+script = ExtResource("1_p1sn2")
+
+[node name="TextPanel" type="Panel" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 300.0
+offset_right = -300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+
+[node name="ChatText" type="RichTextLabel" parent="TextPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_hwo6m")
+text = "This is my sample text!"
+
+[node name="ChoicePanel" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = -630.0
+offset_right = -300.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+
+[node name="Button" type="Button" parent="ChoicePanel"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "This is my buton!"
+
+[node name="Button2" type="Button" parent="ChoicePanel"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "This is my buton!"
+
+[node name="Button3" type="Button" parent="ChoicePanel"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "This is my buton!"
+
+[node name="Button4" type="Button" parent="ChoicePanel"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "This is my buton!"
+
+[node name="SkillPanel" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = -100.0
+offset_bottom = -100.0
+
+[node name="Button" type="Button" parent="SkillPanel"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 2
+offset_left = 661.0
+offset_top = 104.0
+offset_right = 925.0
+offset_bottom = 368.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+icon = ExtResource("2_cfpw8")
+flat = true
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="SkillPanel"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+offset_left = 1343.0
+offset_top = 67.0
+offset_right = 1607.0
+offset_bottom = 331.0
+focus_mode = 0
+icon = ExtResource("4_i83lo")
+flat = true
+icon_alignment = 1
+
+[node name="Button3" type="Button" parent="SkillPanel"]
+self_modulate = Color(0, 0, 1, 1)
+layout_mode = 2
+offset_left = 664.0
+offset_top = 406.0
+offset_right = 928.0
+offset_bottom = 670.0
+focus_mode = 0
+icon = ExtResource("4_i83lo")
+flat = true
+icon_alignment = 1
+
+[node name="Button4" type="Button" parent="SkillPanel"]
+self_modulate = Color(1, 1, 0, 1)
+layout_mode = 2
+offset_left = 1359.0
+offset_top = 409.0
+offset_right = 1623.0
+offset_bottom = 673.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+icon = ExtResource("4_xpv72")
+flat = true
+icon_alignment = 1
+
+[node name="CompassContainer" type="CenterContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 200.0
+grow_horizontal = 0
+
+[node name="CompassDrawer" type="Control" parent="CompassContainer"]
+layout_mode = 2
+script = ExtResource("1_yrg8w")
+
+[node name="TouchScreenJoystick" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -486.0
+offset_right = 616.0
+offset_bottom = -100.0
+grow_vertical = 0
+pivot_offset = Vector2(233, 193)
+script = ExtResource("2_hwo6m")
+anti_aliased = true
+deadzone = 40.0
+smooth_reset = true
+smooth_speed = 15.0
+change_opacity_when_touched = true
+use_input_actions = true
+
+[node name="SkillButton" type="Button" parent="."]
+self_modulate = Color(0, 1, 0, 1)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -514.0
+offset_top = -425.0
+offset_right = -250.0
+offset_bottom = -161.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+icon = ExtResource("4_i83lo")
+flat = true
+script = ExtResource("5_cfpw8")
+
+[connection signal="pressed" from="SkillPanel/Button" to="." method="OnSkillButton1Pressed"]
+[connection signal="pressed" from="SkillPanel/Button2" to="." method="OnSkillButton2Pressed"]
+[connection signal="pressed" from="SkillPanel/Button3" to="." method="OnSkillButton3Pressed"]
+[connection signal="pressed" from="SkillPanel/Button4" to="." method="OnSkillButton4Pressed"]

@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://dofxobq4enilj"]
+
+[ext_resource type="Script" uid="uid://drlop0qcfl2hn" path="res://Scripts/CompassControl.cs" id="2_4cbwn"]
+
+[node name="CompassUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 200.0
+grow_horizontal = 0
+
+[node name="Control" type="Control" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+script = ExtResource("2_4cbwn")

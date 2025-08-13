@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnmev658w5yte"]
+
+[ext_resource type="Texture2D" uid="uid://yag4t37ot6ob" path="res://Art/Circle.png" id="1_axl1o"]
+[ext_resource type="Texture2D" uid="uid://kxd18a3pg0f1" path="res://Art/Square.png" id="3_at348"]
+[ext_resource type="Texture2D" uid="uid://bfy3sj6oj2th0" path="res://Art/Triangle.png" id="4_t8vkc"]
+[ext_resource type="Script" uid="uid://ct1jecfyxenrr" path="res://Scripts/TapTestButton.cs" id="5_t8vkc"]
+
+[node name="TestButton" type="Node2D"]
+
+[node name="Button" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+icon = ExtResource("1_axl1o")
+script = ExtResource("5_t8vkc")
+textures = Array[Texture2D]([ExtResource("1_axl1o"), ExtResource("3_at348"), ExtResource("4_t8vkc")])
+
+[connection signal="pressed" from="Button" to="Button" method="OnButtonPressed"]

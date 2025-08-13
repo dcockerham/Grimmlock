@@ -1,0 +1,161 @@
+[gd_scene load_steps=16 format=4 uid="uid://plvbe6rtnbl7"]
+
+[ext_resource type="PackedScene" uid="uid://g3veb707oks3" path="res://Scenes/IsometricWitch.tscn" id="2_pg6mr"]
+[ext_resource type="TileSet" uid="uid://du8sd3vw0ivil" path="res://Tilesets/FrozenMountainFlatTiles.tres" id="3_mq18s"]
+[ext_resource type="Texture2D" uid="uid://yag4t37ot6ob" path="res://Art/Circle.png" id="4_0ewa0"]
+[ext_resource type="TileSet" uid="uid://cmvxmku72wx6f" path="res://Tilesets/FrozenMountainElevatedTiles.tres" id="4_peqob"]
+[ext_resource type="Script" uid="uid://ox351qujrnbo" path="res://Scripts/FlowNodes/FlowStarter.cs" id="4_v6xjs"]
+[ext_resource type="Script" uid="uid://bni640rvhijkx" path="res://Scripts/Managers/GameManager.cs" id="5_lfgph"]
+[ext_resource type="Script" uid="uid://drfsf0suv5m8g" path="res://Scripts/CompassTarget.cs" id="5_v6xjs"]
+[ext_resource type="Script" uid="uid://curi6d037h20s" path="res://Scripts/FlowNodes/FlowText.cs" id="5_xug7c"]
+[ext_resource type="PackedScene" uid="uid://dcn17yhu35i02" path="res://Scenes/UILayer.tscn" id="6_0ewa0"]
+[ext_resource type="Script" uid="uid://dtdylmp77u81i" path="res://Scripts/Managers/FlowManager.cs" id="6_v6xjs"]
+[ext_resource type="Texture2D" uid="uid://bpdd74drgt34g" path="res://Art/exclamation.png" id="7_t8y17"]
+[ext_resource type="Script" uid="uid://cnhduuffhmg2h" path="res://Scripts/FlowNodes/FlowTextChoice.cs" id="8_3m43n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ewa0"]
+radius = 127.31
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6xjs"]
+radius = 268.39
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3m43n"]
+radius = 124.42
+height = 478.51
+
+[node name="Node2D" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("5_lfgph")
+
+[node name="FlowManager" type="Node" parent="GameManager"]
+script = ExtResource("6_v6xjs")
+
+[node name="InputManager" type="Node" parent="GameManager"]
+
+[node name="Map" type="Node2D" parent="."]
+position = Vector2(483, 197)
+
+[node name="TileMapLayer4" type="TileMapLayer" parent="Map"]
+tile_map_data = PackedByteArray("AAD8/wUAGwACAAUAAAD8/wQAGwAFAAEAAAD8/wMAGwAFAAEAAAD7/wMAGwAFAAEAAAD7/wQAGwAFAAEAAAD7/wUAGwACAAUAAAD9/wUAGwACAAUAAAD9/wQAGwAFAAEAAAD9/wMAGwAFAAEAAAD+/wMAGwAAAAMAAAD+/wQAGwABAAUAAAD+/wUAGwACAAMAAAA=")
+tile_set = ExtResource("3_mq18s")
+
+[node name="TileMapLayer5" type="TileMapLayer" parent="Map"]
+tile_map_data = PackedByteArray("AAD9/wIAFgAAAAIAAAD8/wIAFgAHAAAAAAD7/wIAFgAHAAAAAAD6/wMAFgAGAAAAAAD6/wQAFgAGAAAAAAD6/wUAFgAGAAAAAAD6/wYAFgAFAAEAAAD5/wYAFgAHAAAAAAD4/wYAFgAIAAAAAAD4/wUAFgADAAEAAAD4/wQAFgADAAEAAAD4/wMAFgADAAEAAAD4/wIAFgADAAEAAAD4/wEAFgADAAEAAAD4/wAAFgABAAEAAAD5/wAAFgACAAEAAAD6/wAAFgACAAEAAAD7/wAAFgAJAAAAAAD8/wEAFgADAAAAAAD7/wEAFgAAAAEAAAD6/wIAFgAGAAEAAAD5/wUAFgABAAAAAAD5/wQAFgAAAAAAAAD5/wMAFgAAAAAAAAD5/wIAFgAAAAAAAAD6/wEAFgACAAAAAAD5/wEAFgAAAAAAAAA=")
+tile_set = ExtResource("4_peqob")
+
+[node name="PlayerWitch" parent="." groups=["player"] instance=ExtResource("2_pg6mr")]
+position = Vector2(643, 216)
+
+[node name="Camera2D" type="Camera2D" parent="PlayerWitch"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.545098, 0, 1)
+position = Vector2(873, 473)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_0ewa0")
+
+[node name="CompassTarget2" type="Node2D" parent="Sprite2D"]
+script = ExtResource("5_v6xjs")
+categoryId = "first"
+targetColor = Color(0, 0, 1, 1)
+detectionRange = 1000.0
+detectionCloseRange = 5.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D/CompassTarget2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/CompassTarget2/StaticBody2D"]
+shape = SubResource("CircleShape2D_0ewa0")
+
+[node name="ApproachNode" type="Area2D" parent="Sprite2D/CompassTarget2" node_paths=PackedStringArray("flagIcon", "nextNode")]
+script = ExtResource("4_v6xjs")
+activationTrigger = 2
+flagIcon = NodePath("../TalkFlag")
+nextNode = NodePath("../../ChoiceNode")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/CompassTarget2/ApproachNode"]
+shape = SubResource("CircleShape2D_v6xjs")
+
+[node name="TalkFlag" type="Sprite2D" parent="Sprite2D/CompassTarget2"]
+position = Vector2(0, -412)
+texture = ExtResource("7_t8y17")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D/CompassTarget2/TalkFlag"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/CompassTarget2/TalkFlag/Area2D"]
+shape = SubResource("CapsuleShape2D_3m43n")
+debug_color = Color(0.667454, 0.510701, 0, 0.42)
+
+[node name="ChoiceNode" type="Node" parent="Sprite2D" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("8_3m43n")
+choiceStrings = Array[String](["Red", "Blue", "Green"])
+branchNodes = [NodePath("RedResponse"), NodePath("BlueResponse"), NodePath("GreenResponse")]
+queryText = "What color do you choose?"
+
+[node name="RedResponse" type="Node" parent="Sprite2D/ChoiceNode"]
+script = ExtResource("5_xug7c")
+loadedStrings = Array[String](["The east is burning red!"])
+pressToAdvance = true
+
+[node name="BlueResponse" type="Node" parent="Sprite2D/ChoiceNode"]
+script = ExtResource("5_xug7c")
+loadedStrings = Array[String](["Aquamarine", "Luxurious aquamarine"])
+pressToAdvance = true
+
+[node name="GreenResponse" type="Node" parent="Sprite2D/ChoiceNode"]
+script = ExtResource("5_xug7c")
+loadedStrings = Array[String](["Yeah, uhuh, sure."])
+pressToAdvance = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+modulate = Color(1, 0.545098, 0, 1)
+position = Vector2(445, 284)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_0ewa0")
+
+[node name="CompassTarget" type="Node2D" parent="Sprite2D2"]
+script = ExtResource("5_v6xjs")
+categoryId = "first"
+targetColor = Color(0, 1, 1, 1)
+detectionRange = 1000.0
+detectionCloseRange = 5.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2/CompassTarget"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/CompassTarget/StaticBody2D"]
+shape = SubResource("CircleShape2D_0ewa0")
+
+[node name="ApproachNode" type="Area2D" parent="Sprite2D2/CompassTarget" node_paths=PackedStringArray("flagIcon", "nextNode")]
+script = ExtResource("4_v6xjs")
+activationTrigger = 2
+flagIcon = NodePath("../TalkFlag")
+nextNode = NodePath("../../TextNode")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/CompassTarget/ApproachNode"]
+shape = SubResource("CircleShape2D_v6xjs")
+
+[node name="TalkFlag" type="Sprite2D" parent="Sprite2D2/CompassTarget"]
+position = Vector2(0, -412)
+texture = ExtResource("7_t8y17")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D2/CompassTarget/TalkFlag"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/CompassTarget/TalkFlag/Area2D"]
+shape = SubResource("CapsuleShape2D_3m43n")
+debug_color = Color(0.667454, 0.510701, 0, 0.42)
+
+[node name="TextNode" type="Node" parent="Sprite2D2"]
+script = ExtResource("5_xug7c")
+loadedStrings = Array[String](["This is a text.", "The best text!", "TTFN"])
+pressToAdvance = true
+
+[node name="UILayer" parent="." instance=ExtResource("6_0ewa0")]
+
+[connection signal="body_entered" from="Sprite2D/CompassTarget2/ApproachNode" to="Sprite2D/CompassTarget2/ApproachNode" method="OnBodyEntered"]
+[connection signal="body_exited" from="Sprite2D/CompassTarget2/ApproachNode" to="Sprite2D/CompassTarget2/ApproachNode" method="OnBodyExited"]
+[connection signal="input_event" from="Sprite2D/CompassTarget2/ApproachNode" to="Sprite2D/CompassTarget2/ApproachNode" method="OnInputEvent"]
+[connection signal="input_event" from="Sprite2D/CompassTarget2/TalkFlag/Area2D" to="Sprite2D/CompassTarget2/ApproachNode" method="OnInputEvent"]
+[connection signal="body_entered" from="Sprite2D2/CompassTarget/ApproachNode" to="Sprite2D2/CompassTarget/ApproachNode" method="OnBodyEntered"]
+[connection signal="body_exited" from="Sprite2D2/CompassTarget/ApproachNode" to="Sprite2D2/CompassTarget/ApproachNode" method="OnBodyExited"]
+[connection signal="input_event" from="Sprite2D2/CompassTarget/ApproachNode" to="Sprite2D2/CompassTarget/ApproachNode" method="OnInputEvent"]
+[connection signal="input_event" from="Sprite2D2/CompassTarget/TalkFlag/Area2D" to="Sprite2D2/CompassTarget/ApproachNode" method="OnInputEvent"]

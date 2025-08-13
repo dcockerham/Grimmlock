@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dj5wra28skqrl"]
+
+[ext_resource type="PackedScene" uid="uid://bnmev658w5yte" path="res://Scenes/TestButton.tscn" id="1_5lt6y"]
+[ext_resource type="Script" uid="uid://rfnn1sed6166" path="res://Scripts/TapCounter.cs" id="2_8k7wh"]
+
+[node name="TestScene" type="Node2D"]
+
+[node name="TestButton" parent="." instance=ExtResource("1_5lt6y")]
+modulate = Color(1, 0, 0, 1)
+
+[node name="TestButton2" parent="." instance=ExtResource("1_5lt6y")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(805, 50)
+
+[node name="TestButton3" parent="." instance=ExtResource("1_5lt6y")]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(350, 342)
+
+[node name="TapCounter" type="RichTextLabel" parent="."]
+offset_left = 469.0
+offset_top = 216.0
+offset_right = 550.0
+offset_bottom = 253.0
+text = "0 taps"
+script = ExtResource("2_8k7wh")
