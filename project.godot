@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalManager="res://Scripts/Managers/SignalManager.cs"
+GameManager="*res://Scenes/GameManager.tscn"
+MusicPlayer1="*res://Scenes/MusicPlayer1.tscn"
 
 [display]
 
@@ -26,7 +28,7 @@ window/size/viewport_height=1080
 
 [dotnet]
 
-project/assembly_name="Rumor Hunter"
+project/assembly_name="Grimmlock"
 
 [global_group]
 

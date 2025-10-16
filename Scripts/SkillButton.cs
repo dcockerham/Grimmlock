@@ -32,11 +32,12 @@ public partial class SkillButton : Control
 					longPressTimer.Stop();
 					// use skill
 					GameManager.SkillsEnum selectedSkill = GameManager.instance.GetSelectedSkill();
+					GameManager.instance.EmitSkillTrigger(selectedSkill);
 					switch (selectedSkill)
 					{
 						case GameManager.SkillsEnum.SPELL_1:
 							GD.Print("Casting spell 1!");
-							
+							UIManager.instance.ToggleCompassOn();
 							break;
 						case GameManager.SkillsEnum.SPELL_2:
 							GD.Print("Casting spell 2!");
@@ -57,6 +58,5 @@ public partial class SkillButton : Control
 	{
 		// open skill menu
 		GameManager.instance.OpenSkillMenu();
-		GD.Print("Picking a skill!");
 	}
 }

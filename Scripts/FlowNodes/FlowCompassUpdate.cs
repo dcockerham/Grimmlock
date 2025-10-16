@@ -22,7 +22,9 @@ public partial class FlowCompassUpdate : FlowNode
 		foreach (CompassTarget target in targetsToDisable)
 		{
 			if (target != null)
+			{
 				target.DisableTarget();
+			}
 		}
 		
 		foreach (CompassTarget target in targetsToEnable)

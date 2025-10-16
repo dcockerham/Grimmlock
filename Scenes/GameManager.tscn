@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://dq2h0d2g0r4mj"]
+
+[ext_resource type="Script" uid="uid://bni640rvhijkx" path="res://Scripts/Managers/GameManager.cs" id="1_b7dir"]
+[ext_resource type="Script" uid="uid://dtdylmp77u81i" path="res://Scripts/Managers/FlowManager.cs" id="2_mmuqr"]
+[ext_resource type="Script" uid="uid://dygmlbs5qtheg" path="res://Scripts/Managers/FlagManager.cs" id="3_xqbpr"]
+[ext_resource type="Script" uid="uid://b1cj2r3nonsw2" path="res://Scripts/Managers/CompassManager.cs" id="4_je8vj"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_b7dir")
+
+[node name="FlowManager" type="Node" parent="."]
+script = ExtResource("2_mmuqr")
+
+[node name="FlagManager" type="Node" parent="."]
+script = ExtResource("3_xqbpr")
+
+[node name="CompassManager" type="Node" parent="."]
+script = ExtResource("4_je8vj")

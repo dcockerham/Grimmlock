@@ -16,28 +16,15 @@ public partial class FlowStarter : FlowNode
 	[Export]
 	Node2D flagIcon = null;
 	bool isPlayerInZone = false;
-	bool waitToUnhide = false;
-	static public int activeTriggerables;
-	
-	[Export]
-	public string hintCategory;
-	[Export]
-	public int hintsToActivate;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		base._Ready();
-		FlowManager.instance.AddListeningNode(this);
 		
 		if (activationTrigger == TriggerMethod.START && this.enabled)
 		{
 			Play();
-		}
-		
-		if (activationTrigger == TriggerMethod.COLLECT)
-		{
-			
 		}
 		
 		if (flagIcon != null)

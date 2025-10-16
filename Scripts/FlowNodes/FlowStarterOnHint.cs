@@ -25,6 +25,7 @@ public partial class FlowStarterOnHint : FlowNode
 	{
 		if (this.enabled && stringId == categoryId && hintCount >= hintsToActivate)
 		{
+			//GD.Print("We got enough hints, play the flow!");
 			Play();
 		}
 	}

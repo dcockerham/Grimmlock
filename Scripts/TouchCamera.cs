@@ -37,7 +37,7 @@ public partial class TouchCamera : Camera2D
 				var dragDistance = ((Vector2)events[0]).DistanceTo((Vector2)events[1]);
 				if (Mathf.Abs(dragDistance - lastDragDistance) > zoomSensitivity)
 				{
-					var newZoom = (dragDistance < lastDragDistance) ? (1 + zoomSpeed) : (1 - zoomSpeed);
+					var newZoom = (dragDistance < lastDragDistance) ? (1 - zoomSpeed) : (1 + zoomSpeed);
 					newZoom = Mathf.Clamp(Zoom.X * newZoom, minZoom, maxZoom);
 					Zoom = Vector2.One * newZoom;
 					lastDragDistance = dragDistance;

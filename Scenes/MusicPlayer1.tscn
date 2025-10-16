@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bw2suqa1i7of3"]
+
+[ext_resource type="AudioStream" uid="uid://dfo1rb5v8vfeo" path="res://Sounds/Music/firstsong.mp3" id="1_drj0p"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_drj0p")
+autoplay = true
+parameters/looping = true

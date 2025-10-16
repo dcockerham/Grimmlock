@@ -8,10 +8,16 @@ public partial class FlagManager : Node
 	
 	private Godot.Collections.Array<string> flagNames = 
 	[
+		"FIRST_SPELL_UNLOCKED",
+		"SECOND_SPELL_UNLOCKED",
+		"THIRD_SPELL_UNLOCKED",
+		"FOURTH_SPELL_UNLOCKED",
+		
 		"SM_CRYSTAL_CURSE_FOUND",
 		"SM_FOREST_ENTERED",
 		"SM_FOREST_CURSE_RELEASED",
 		"SM_CURSED_VILLAGER_CURED",
+		"SM_SWORD_FAILED",
 		"SM_SWORD_TAKEN",
 		"SM_MONSTER_TRACKED",
 		"SM_MONSTER_DEFEATED"

@@ -10,7 +10,8 @@ public partial class FlowSpriteTransform : FlowNode
 	public bool changeSize;
 	[Export]
 	public Vector2 goalSize;
-	protected Vector2 startDimensions;
+	[Export]
+	public Vector2 startDimensions = new Vector2(-1,-1);
 	
 	[Export]
 	public bool changeAlpha;
@@ -24,7 +25,7 @@ public partial class FlowSpriteTransform : FlowNode
 	
 	public override void Play()
 	{
-		if (changeSize)
+		if (changeSize && (startDimensions.X < 0 || startDimensions.Y < 0))
 		{
 			startDimensions = targetSprite.Scale;
 		}
@@ -47,21 +48,31 @@ public partial class FlowSpriteTransform : FlowNode
 		{
 			timeCount -= delta;
 			
-			if (changeSize)
-			{
-				float newX = (float)Mathf.Lerp(startDimensions.X, goalSize.X, (timeToGoal - timeCount) / timeToGoal);
-				float newY = (float)Mathf.Lerp(startDimensions.Y, goalSize.Y, (timeToGoal - timeCount) / timeToGoal);
-				targetSprite.Scale = new Vector2(newX, newY);
-			}
-			if (changeAlpha)
-			{
-				float newAlpha = (float)Mathf.Lerp(startAlpha, goalAlpha, (timeToGoal - timeCount) / timeToGoal);
-				targetSprite.SelfModulate = new Color(targetSprite.SelfModulate, newAlpha);
-			}
-			
 			if (timeCount <= 0)
 			{
+				if (changeSize)
+				{
+					targetSprite.Scale = goalSize;
+				}
+				if (changeAlpha)
+				{
+					targetSprite.SelfModulate = new Color(targetSprite.SelfModulate, goalAlpha);
+				}
 				End();
+			}
+			else
+			{
+				if (changeSize)
+				{
+					float newX = (float)Mathf.Lerp(startDimensions.X, goalSize.X, (timeToGoal - timeCount) / timeToGoal);
+					float newY = (float)Mathf.Lerp(startDimensions.Y, goalSize.Y, (timeToGoal - timeCount) / timeToGoal);
+					targetSprite.Scale = new Vector2(newX, newY);
+				}
+				if (changeAlpha)
+				{
+					float newAlpha = (float)Mathf.Lerp(startAlpha, goalAlpha, (timeToGoal - timeCount) / timeToGoal);
+					targetSprite.SelfModulate = new Color(targetSprite.SelfModulate, newAlpha);
+				}
 			}
 		}
 	}

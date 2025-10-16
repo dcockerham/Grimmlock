@@ -32,6 +32,9 @@ public partial class GameManager : Node
 	}
 	
 	protected SkillsEnum skillSlot1;
+	
+	[Signal]
+	public delegate void SkillTriggeredEventHandler(SkillsEnum skillId);
 
 	//public float lowBoundary;
 	//public float highBoundary;
@@ -184,6 +187,13 @@ public partial class GameManager : Node
 		//}
 	}
 	
+	
+	public void EmitSkillTrigger(SkillsEnum skillId)
+	{
+		EmitSignal(SignalName.SkillTriggered, (int)skillId);
+	}
+	
+	
 	public void SaveGame()
 	{
 		using var saveFile = FileAccess.Open("user://savegame.save", FileAccess.ModeFlags.Write);
@@ -193,6 +203,8 @@ public partial class GameManager : Node
 		saveFile.StoreLine(jsonString);
 		
 		jsonString = Json.Stringify(checkpointPosition);
+		saveFile.StoreLine(jsonString);
+		jsonString = Json.Stringify((int)skillSlot1);
 		saveFile.StoreLine(jsonString);
 	}
 	
@@ -225,8 +237,17 @@ public partial class GameManager : Node
 			GD.Print($"JSON Parse Error: {json.GetErrorMessage()} in {jsonString} at line {json.GetErrorLine()}");
 			return;
 		}
-		
 		checkpointPosition = (Vector2)json.Data;
+		
+		jsonString = saveFile.GetLine();
+		json = new Json();
+		parseResult = json.Parse(jsonString);
+		if (parseResult != Error.Ok)
+		{
+			GD.Print($"JSON Parse Error: {json.GetErrorMessage()} in {jsonString} at line {json.GetErrorLine()}");
+			return;
+		}
+		SetSelectableSkill((SkillsEnum)(int)json.Data, 1, false);
 	}
 	
 	public void ClearData()

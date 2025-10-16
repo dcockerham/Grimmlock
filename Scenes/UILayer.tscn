@@ -19,8 +19,9 @@ visible = false
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 300.0
+offset_top = 100.0
 offset_right = -300.0
-offset_bottom = 200.0
+offset_bottom = 300.0
 grow_horizontal = 2
 
 [node name="ChatText" type="RichTextLabel" parent="TextPanel"]
@@ -81,13 +82,17 @@ offset_top = 100.0
 offset_right = -100.0
 offset_bottom = -100.0
 
-[node name="Button" type="Button" parent="SkillPanel"]
-self_modulate = Color(0, 1, 0, 1)
+[node name="Button1Box" type="VBoxContainer" parent="SkillPanel"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 650.0
+offset_top = 90.0
+offset_right = 919.0
+offset_bottom = 354.0
+
+[node name="Button" type="Button" parent="SkillPanel/Button1Box"]
+self_modulate = Color(0, 0, 1, 1)
 layout_mode = 2
-offset_left = 661.0
-offset_top = 104.0
-offset_right = 925.0
-offset_bottom = 368.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 focus_mode = 0
@@ -95,43 +100,89 @@ icon = ExtResource("2_cfpw8")
 flat = true
 icon_alignment = 1
 
-[node name="Button2" type="Button" parent="SkillPanel"]
-self_modulate = Color(1, 0, 0, 1)
+[node name="RichTextLabel" type="RichTextLabel" parent="SkillPanel/Button1Box"]
 layout_mode = 2
-offset_left = 1343.0
-offset_top = 67.0
-offset_right = 1607.0
-offset_bottom = 331.0
-focus_mode = 0
-icon = ExtResource("4_i83lo")
-flat = true
-icon_alignment = 1
+theme = SubResource("Theme_hwo6m")
+text = "Detect"
+fit_content = true
+horizontal_alignment = 1
 
-[node name="Button3" type="Button" parent="SkillPanel"]
-self_modulate = Color(0, 0, 1, 1)
-layout_mode = 2
-offset_left = 664.0
-offset_top = 406.0
-offset_right = 928.0
-offset_bottom = 670.0
-focus_mode = 0
-icon = ExtResource("4_i83lo")
-flat = true
-icon_alignment = 1
+[node name="Button2Box" type="VBoxContainer" parent="SkillPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -914.0
+offset_top = 90.0
+offset_right = -650.0
+offset_bottom = 400.0
+grow_horizontal = 0
+grow_vertical = 2
 
-[node name="Button4" type="Button" parent="SkillPanel"]
+[node name="Button2" type="Button" parent="SkillPanel/Button2Box"]
 self_modulate = Color(1, 1, 0, 1)
 layout_mode = 2
-offset_left = 1359.0
-offset_top = 409.0
-offset_right = 1623.0
-offset_bottom = 673.0
+focus_mode = 0
+icon = ExtResource("4_i83lo")
+flat = true
+icon_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SkillPanel/Button2Box"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "Dispel"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Button3Box" type="VBoxContainer" parent="SkillPanel"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 650.0
+offset_top = 450.0
+offset_right = 914.0
+offset_bottom = 714.0
+
+[node name="Button3" type="Button" parent="SkillPanel/Button3Box"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("4_i83lo")
+flat = true
+icon_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SkillPanel/Button3Box"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "Exorcise"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Button4Box" type="VBoxContainer" parent="SkillPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -914.0
+offset_top = 450.0
+offset_right = -650.0
+offset_bottom = 760.0
+
+[node name="Button4" type="Button" parent="SkillPanel/Button4Box"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 focus_mode = 0
 icon = ExtResource("4_xpv72")
 flat = true
 icon_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SkillPanel/Button4Box"]
+layout_mode = 2
+theme = SubResource("Theme_hwo6m")
+text = "Guidance"
+fit_content = true
+horizontal_alignment = 1
 
 [node name="CompassContainer" type="CenterContainer" parent="."]
 anchors_preset = 1
@@ -167,7 +218,7 @@ change_opacity_when_touched = true
 use_input_actions = true
 
 [node name="SkillButton" type="Button" parent="."]
-self_modulate = Color(0, 1, 0, 1)
+self_modulate = Color(0, 0, 1, 1)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -184,7 +235,30 @@ icon = ExtResource("4_i83lo")
 flat = true
 script = ExtResource("5_cfpw8")
 
-[connection signal="pressed" from="SkillPanel/Button" to="." method="OnSkillButton1Pressed"]
-[connection signal="pressed" from="SkillPanel/Button2" to="." method="OnSkillButton2Pressed"]
-[connection signal="pressed" from="SkillPanel/Button3" to="." method="OnSkillButton3Pressed"]
-[connection signal="pressed" from="SkillPanel/Button4" to="." method="OnSkillButton4Pressed"]
+[node name="SkillButtonText" type="RichTextLabel" parent="SkillButton"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -20.0
+offset_right = 44.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = SubResource("Theme_hwo6m")
+text = "Detectroid"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="SkillPanel/Button1Box/Button" to="." method="OnSkillButton1Pressed"]
+[connection signal="pressed" from="SkillPanel/Button2Box/Button2" to="." method="OnSkillButton2Pressed"]
+[connection signal="pressed" from="SkillPanel/Button3Box/Button3" to="." method="OnSkillButton3Pressed"]
+[connection signal="pressed" from="SkillPanel/Button4Box/Button4" to="." method="OnSkillButton4Pressed"]

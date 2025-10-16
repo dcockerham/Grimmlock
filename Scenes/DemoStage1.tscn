@@ -1,10 +1,6 @@
-[gd_scene load_steps=89 format=4 uid="uid://b5nv5pevu2jyv"]
+[gd_scene load_steps=95 format=4 uid="uid://b5nv5pevu2jyv"]
 
-[ext_resource type="Script" uid="uid://bni640rvhijkx" path="res://Scripts/Managers/GameManager.cs" id="1_fplbx"]
-[ext_resource type="Script" uid="uid://dtdylmp77u81i" path="res://Scripts/Managers/FlowManager.cs" id="2_d1h2o"]
 [ext_resource type="TileSet" uid="uid://du8sd3vw0ivil" path="res://Tilesets/FrozenMountainFlatTiles.tres" id="3_bgrdd"]
-[ext_resource type="Script" uid="uid://dygmlbs5qtheg" path="res://Scripts/Managers/FlagManager.cs" id="3_rrr5p"]
-[ext_resource type="Script" uid="uid://b1cj2r3nonsw2" path="res://Scripts/Managers/CompassManager.cs" id="4_0i0v8"]
 [ext_resource type="TileSet" uid="uid://cmvxmku72wx6f" path="res://Tilesets/FrozenMountainElevatedTiles.tres" id="4_dfi11"]
 [ext_resource type="Texture2D" uid="uid://bruyubpsb8i1l" path="res://Tilesets/Decorations/decoration_sword_in_the_stone.png" id="5_dfi11"]
 [ext_resource type="PackedScene" uid="uid://g3veb707oks3" path="res://Scenes/IsometricWitch.tscn" id="5_grtmj"]
@@ -22,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://d3wamox1e1yvy" path="res://Tilesets/Decorations/decoration_rock_NW.png" id="13_2ewr3"]
 [ext_resource type="Texture2D" uid="uid://iw6tcuxpdgs1" path="res://Art/WitchAnimations/witch static01.png" id="13_dfi11"]
 [ext_resource type="Texture2D" uid="uid://uoiop2m5axr0" path="res://Tilesets/Decorations/decoration_rock_1.png" id="14_b104c"]
+[ext_resource type="Script" uid="uid://0kdfev2rt6m5" path="res://Scripts/FlowNodes/FlowEnabler.cs" id="14_hifwv"]
 [ext_resource type="Texture2D" uid="uid://bc77aa7yfyt68" path="res://Tilesets/Decorations/desert-sliced_64.png" id="15_g1pbf"]
 [ext_resource type="Texture2D" uid="uid://cuasv5p8jepk5" path="res://Tilesets/Decorations/desert-sliced_67.png" id="16_u87xk"]
 [ext_resource type="Texture2D" uid="uid://c4nmcncd2g3vs" path="res://Tilesets/Decorations/desert-sliced_65.png" id="17_pfkra"]
@@ -74,7 +71,16 @@
 [ext_resource type="Texture2D" uid="uid://b06duqqs7sm4g" path="res://Art/WitchAnimations/witch static04.png" id="63_p840i"]
 [ext_resource type="Texture2D" uid="uid://cbqocfqtvri2e" path="res://Art/WitchAnimations/witch static00.png" id="66_jehc7"]
 [ext_resource type="Texture2D" uid="uid://by2wc21u7hjbo" path="res://Art/WitchAnimations/witch static02.png" id="69_m76ve"]
-[ext_resource type="AudioStream" uid="uid://dfo1rb5v8vfeo" path="res://Sounds/Music/firstsong.mp3" id="75_acuki"]
+[ext_resource type="Script" uid="uid://cdve6cnoyggeh" path="res://Scripts/FlowNodes/Starters/FlowStartOnStart.cs" id="72_hhpay"]
+[ext_resource type="Script" uid="uid://jjkmlyseaab5" path="res://Scripts/FlowNodes/Starters/FlowStartOnSkillTrigger.cs" id="73_dwkrk"]
+[ext_resource type="Script" uid="uid://bu5mgyfmiig3a" path="res://Scripts/FlowNodes/FlowSkillUnlock.cs" id="75_f135g"]
+[ext_resource type="Script" uid="uid://bkotjobsqmm1u" path="res://Scripts/FlowNodes/FlowDelay.cs" id="75_ggega"]
+[ext_resource type="Script" uid="uid://dj73ydnajhqda" path="res://Scripts/FlowNodes/FlowSoundEffect.cs" id="76_swenw"]
+[ext_resource type="AudioStream" uid="uid://4fwycox00hp8" path="res://Sounds/Murmur.wav" id="81_f135g"]
+[ext_resource type="AudioStream" uid="uid://cjjaprm031v06" path="res://Sounds/EvilLaugh.mp3" id="83_ry7k6"]
+[ext_resource type="AudioStream" uid="uid://v6sofba81qwo" path="res://Sounds/RadioWave.mp3" id="84_lgfmc"]
+[ext_resource type="AudioStream" uid="uid://bhf3t8vugteqw" path="res://Sounds/VictorySound.mp3" id="85_pnbpw"]
+[ext_resource type="AudioStream" uid="uid://ddy1ut1e1xamd" path="res://Sounds/GlassShatter.mp3" id="86_f2oga"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v6xjs"]
 radius = 59.0762
@@ -299,20 +305,6 @@ radius = 109.037
 [node name="Node2D" type="Node2D"]
 y_sort_enabled = true
 
-[node name="GameManager" type="Node" parent="."]
-script = ExtResource("1_fplbx")
-
-[node name="FlowManager" type="Node" parent="GameManager"]
-script = ExtResource("2_d1h2o")
-
-[node name="InputManager" type="Node" parent="GameManager"]
-
-[node name="FlagManager" type="Node" parent="GameManager"]
-script = ExtResource("3_rrr5p")
-
-[node name="CompassManager" type="Node" parent="GameManager"]
-script = ExtResource("4_0i0v8")
-
 [node name="Map" type="Node2D" parent="."]
 z_index = -1
 position = Vector2(483, 197)
@@ -371,11 +363,158 @@ speed = 250.0
 script = ExtResource("8_rs6i3")
 
 [node name="CloseCircle" type="Sprite2D" parent="PlayerWitch"]
-visible = false
 self_modulate = Color(0, 0, 0, 1)
 z_index = 10
 scale = Vector2(15, 15)
 texture = ExtResource("37_w6h0x")
+
+[node name="SkillCircle" type="Sprite2D" parent="PlayerWitch"]
+visible = false
+self_modulate = Color(1, 1, 0, 0.321569)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="SkillCircle2" type="Sprite2D" parent="PlayerWitch"]
+visible = false
+self_modulate = Color(1, 0, 0, 0.321569)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="SkillStart1" type="Node" parent="PlayerWitch" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="PlayerWitch/SkillStart1" node_paths=PackedStringArray("soundEffect")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MagicSound")
+interruptGameplay = false
+
+[node name="SkillStart2" type="Node" parent="PlayerWitch" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+skillTriggerId = 1
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../../SkillCircle")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MagicSound")
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.32
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.5
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.5
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="PlayerWitch/SkillStart2" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../../SkillCircle")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
+[node name="SkillStart3" type="Node" parent="PlayerWitch" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+skillTriggerId = 2
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../../SkillCircle2")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MagicSound")
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle2")
+changeSize = true
+goalSize = Vector2(15, 15)
+changeAlpha = true
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle2")
+changeSize = true
+goalSize = Vector2(1, 1)
+startDimensions = Vector2(15, 15)
+changeAlpha = true
+goalAlpha = 0.2
+timeToGoal = 0.2
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle2")
+changeAlpha = true
+goalAlpha = 0.8
+timeToGoal = 0.4
+nextNode = NodePath("../SkillCircleNode3")
+interruptGameplay = false
+
+[node name="SkillCircleNode3" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../SkillCircle2")
+changeSize = true
+goalSize = Vector2(3, 3)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="PlayerWitch/SkillStart3" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../../SkillCircle2")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="Decorations" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -401,7 +540,7 @@ polygon = PackedVector2Array(21, 17, 5, 27, -5, 27, -21, 18, -17, 2, 0, -3, 17, 
 script = ExtResource("8_5f0kj")
 activationTrigger = 2
 flagIcon = NodePath("../TalkFlag/ExclaimImage")
-nextNode = NodePath("../../BranchNode")
+nextNode = NodePath("../../BranchNode2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Decorations/SwordInStone/CompassTarget2/ApproachNode"]
 position = Vector2(0, 10)
@@ -419,6 +558,67 @@ texture = ExtResource("9_68yec")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Decorations/SwordInStone/CompassTarget2/TalkFlag/Area2D"]
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
+
+[node name="PingCircleS" type="Sprite2D" parent="Decorations/SwordInStone/CompassTarget2"]
+visible = false
+self_modulate = Color(0.819608, 1, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="Decorations/SwordInStone/CompassTarget2/PingCircleS/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
+[node name="BranchNode2" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("22_smxi6")
+flagIds = Array[String](["SM_SWORD_FAILED"])
+branchNodes = [NodePath("../BranchNode"), NodePath("../TalkNode3")]
 
 [node name="BranchNode" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("22_smxi6")
@@ -441,26 +641,76 @@ script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_FOREST_CURSE_RELEASED"])
 branchNodes = [NodePath("../TalkNode2"), NodePath("../TalkNode2B")]
 
-[node name="TalkNode2" type="Node" parent="Decorations/SwordInStone/ChoiceNode"]
+[node name="TalkNode2" type="Node" parent="Decorations/SwordInStone/ChoiceNode" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["You pull with all your might, but the sword won't budge."])
+nextNode = NodePath("../FlagNode2")
+
+[node name="FlagNode2" type="Node" parent="Decorations/SwordInStone/ChoiceNode"]
+script = ExtResource("23_rrr5p")
+flagId = "SM_SWORD_FAILED"
 
 [node name="TalkNode2B" type="Node" parent="Decorations/SwordInStone/ChoiceNode" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["The sword won't budge, but you feel a wave of energy wash through you.", "You feel as if a weight has been lifted, and holy light suffuses your body...", "You've received the blessing of the sacred sword!"])
 nextNode = NodePath("../FlagNode")
 
-[node name="FlagNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode"]
+[node name="FlagNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("23_rrr5p")
 flagId = "SM_SWORD_TAKEN"
+nextNode = NodePath("../SkillUnlockNode")
+
+[node name="SkillUnlockNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_f135g")
+unlockSkill = 2
+nextNode = NodePath("../SoundNode")
+
+[node name="SoundNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../../Sounds/RewardSound")
+nextNode = NodePath("../TalkNode2B2")
+
+[node name="TalkNode2B2" type="Node" parent="Decorations/SwordInStone/ChoiceNode"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["[Obtained the spell 'Exorcise'!]"])
 
 [node name="TalkNode3" type="Node" parent="Decorations/SwordInStone/ChoiceNode"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["You leave the sword alone, ignoring the alluring whispers of greatness."])
 
-[node name="TalkNode2" type="Node" parent="Decorations/SwordInStone"]
+[node name="TalkNode2" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
-loadedStrings = Array[String](["You feel the power of the sacred sword filling you with determination."])
+loadedStrings = Array[String](["You feel the power of the sacred sword filling you with determination.", "Would you like to warp down the mountain?"])
+nextNode = NodePath("../ChoiceNode2")
+
+[node name="ChoiceNode2" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("10_2ewr3")
+choiceStrings = Array[String](["Yes", "No"])
+branchNodes = [NodePath("BlackCircleNode"), null]
+queryText = "Warp to the bottom of the mountain?"
+
+[node name="BlackCircleNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode2" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../../../PlayerWitch/CloseCircle")
+changeSize = true
+goalSize = Vector2(15, 15)
+timeToGoal = 1.0
+nextNode = NodePath("../../../../NPCs/NPC10/SceneChangeNode")
+
+[node name="SceneChangeNode" type="Node" parent="Decorations/SwordInStone/ChoiceNode2"]
+script = ExtResource("36_t8lcq")
+pathToLoad = "res://Scenes/DemoStage1.tscn"
+
+[node name="TalkNode3" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["It was a long trek up this hill... Would you like a shortcut down?"])
+nextNode = NodePath("../FlagNode")
+
+[node name="FlagNode" type="Node" parent="Decorations/SwordInStone" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("23_rrr5p")
+flagId = "SM_SWORD_FAILED"
+flagValue = false
+nextNode = NodePath("../ChoiceNode2")
 
 [node name="TreeCypress" type="Sprite2D" parent="Decorations"]
 y_sort_enabled = true
@@ -684,12 +934,20 @@ script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_CRYSTAL_CURSE_FOUND"])
 branchNodes = [null, NodePath("../HintNode")]
 
-[node name="HintNode" type="Node" parent="Decorations/StartCheckNode" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable")]
+[node name="HintNode" type="Node" parent="Decorations/StartCheckNode" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
 categoryId = "SnowCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../../Cave-sliced28/CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../HideNode")
+
+[node name="HideNode" type="Node" parent="Decorations/StartCheckNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = []
+flowsToDisable = [NodePath("../../Cave-sliced28/CompassTarget2/PingCircleC/StartNode")]
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="Cave-sliced28" type="Sprite2D" parent="Decorations"]
 y_sort_enabled = true
@@ -719,6 +977,15 @@ nextNode = NodePath("../../BranchNode")
 position = Vector2(0, 10)
 shape = SubResource("CircleShape2D_v6xjs")
 
+[node name="SkillTrigger" type="Area2D" parent="Decorations/Cave-sliced28/CompassTarget2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+skillTriggerId = 1
+nextNode = NodePath("../../DelayNode")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decorations/Cave-sliced28/CompassTarget2/SkillTrigger"]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_v6xjs")
+
 [node name="TalkFlag" type="Node2D" parent="Decorations/Cave-sliced28/CompassTarget2"]
 position = Vector2(0, -73)
 
@@ -732,14 +999,84 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="PingCircleC" type="Sprite2D" parent="Decorations/Cave-sliced28/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="Decorations/Cave-sliced28/CompassTarget2/PingCircleC/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
 [node name="BranchNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_CRYSTAL_CURSE_FOUND"])
 branchNodes = [NodePath("../TalkNode"), NodePath("../TalkNode2")]
 
-[node name="TalkNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("nextNode")]
+[node name="TalkNode" type="Node" parent="Decorations/Cave-sliced28"]
 script = ExtResource("11_b104c")
-loadedStrings = Array[String](["You sense a strange energy upon this crystal.", "There is a lingering malice here, like a burnt scent that stubbornly refuses to air out.", "Focusing your mind, you dispel the foul aura that's been left here.", "Now that you've dealt with it, you'll recognize this malice if you sense it again."])
+loadedStrings = Array[String](["You sense a strange energy upon this crystal.", "There is a lingering malice here, like a burnt scent that stubbornly refuses to air out.", "It gives you a bad feeling."])
+
+[node name="DelayNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_ggega")
+timeToWait = 1.0
+nextNode = NodePath("../SoundNode")
+
+[node name="SoundNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/BreakSound")
+nextNode = NodePath("../TalkNode3")
+
+[node name="TalkNode3" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["Focusing your mind, you dispel the foul aura that's been left here.", "Now that you've dealt with it, you'll recognize this malice if you sense it again."])
 nextNode = NodePath("../FlagNode")
 
 [node name="FlagNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("nextNode")]
@@ -747,12 +1084,20 @@ script = ExtResource("23_rrr5p")
 flagId = "SM_CRYSTAL_CURSE_FOUND"
 nextNode = NodePath("../HintNode")
 
-[node name="HintNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable")]
+[node name="HintNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
 categoryId = "SnowCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../HideNode")
+
+[node name="HideNode" type="Node" parent="Decorations/Cave-sliced28" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = []
+flowsToDisable = [NodePath("../CompassTarget2/PingCircleC/StartNode"), NodePath("../CompassTarget2/SkillTrigger")]
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="TalkNode2" type="Node" parent="Decorations/Cave-sliced28"]
 script = ExtResource("11_b104c")
@@ -4947,7 +5292,7 @@ position = Vector2(416, 359)
 sprite_frames = SubResource("SpriteFrames_n3gaq")
 animation = &"stand_NE"
 script = ExtResource("33_w6h0x")
-interactFlow = NodePath("ChoiceNode")
+interactFlow = NodePath("SoundNode")
 flagIcon = NodePath("TalkFlag/ExclaimImage")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NPCs/NPC1"]
@@ -4956,9 +5301,9 @@ flagIcon = NodePath("TalkFlag/ExclaimImage")
 position = Vector2(-2, 18)
 shape = SubResource("CircleShape2D_0ewa0")
 
-[node name="ApproachNode" type="Area2D" parent="NPCs/NPC1"]
+[node name="ApproachZone" type="Area2D" parent="NPCs/NPC1"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC1/ApproachNode"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC1/ApproachZone"]
 position = Vector2(-3, 13)
 shape = SubResource("CircleShape2D_v6xjs")
 
@@ -4974,6 +5319,11 @@ texture = ExtResource("9_68yec")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC1/TalkFlag/Area2D"]
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC1" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MurmurSound")
+nextNode = NodePath("../ChoiceNode")
 
 [node name="ChoiceNode" type="Node" parent="NPCs/NPC1" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("10_2ewr3")
@@ -4993,10 +5343,14 @@ loadedStrings = Array[String](["There's been stories of travelers going missing 
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["We've had a stream of would-be adventurers coming by here looking for the Stardrop Spring.", "Supposedly the spring has magical crystals that'll sell for a fortune back at the capital...", "I don't know about a spring, but we do have a nice patch of gemstones down south and a little east. But last I heard, they aren't worth a thing, and they certainly ain't magic!"])
 
-[node name="NPC2" type="Sprite2D" parent="NPCs"]
+[node name="NPC2" type="AnimatedSprite2D" parent="NPCs" node_paths=PackedStringArray("interactFlow", "flagIcon")]
 self_modulate = Color(0.64413, 0.630517, 1, 1)
 position = Vector2(290, 165)
-texture = ExtResource("11_bgrdd")
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_NW"
+script = ExtResource("33_w6h0x")
+interactFlow = NodePath("SoundNode")
+flagIcon = NodePath("CompassTarget2/TalkFlag/ExclaimImage")
 
 [node name="CompassTarget2" type="Node2D" parent="NPCs/NPC2"]
 script = ExtResource("7_o88hy")
@@ -5011,11 +5365,7 @@ detectionCloseRange = 5.0
 position = Vector2(-2, 18)
 shape = SubResource("CircleShape2D_0ewa0")
 
-[node name="ApproachNode" type="Area2D" parent="NPCs/NPC2/CompassTarget2" node_paths=PackedStringArray("flagIcon", "nextNode")]
-script = ExtResource("8_5f0kj")
-activationTrigger = 2
-flagIcon = NodePath("../TalkFlag/ExclaimImage")
-nextNode = NodePath("../../TalkNode")
+[node name="ApproachNode" type="Area2D" parent="NPCs/NPC2/CompassTarget2"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC2/CompassTarget2/ApproachNode"]
 position = Vector2(-3, 13)
@@ -5034,12 +5384,96 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="PingCircleB" type="Sprite2D" parent="NPCs/NPC2/CompassTarget2"]
+visible = false
+self_modulate = Color(0, 0, 1, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.32
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC2/CompassTarget2/PingCircleB/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC2" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MurmurSound")
+nextNode = NodePath("../BranchNode")
+
+[node name="BranchNode" type="Node" parent="NPCs/NPC2" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("22_smxi6")
+flagIds = Array[String](["FIRST_SPELL_UNLOCKED"])
+branchNodes = [NodePath("../TalkNode2"), NodePath("../TalkNode")]
+
 [node name="TalkNode" type="Node" parent="NPCs/NPC2"]
 script = ExtResource("11_b104c")
-loadedStrings = Array[String](["\"Ah, did you notice the traces of my magic?\"", "\"Yeah, I'm a warlock, same as you.\"", "\"Don't expect me to give you a hand, though.\"", "\"There's a Grimmer about, and I'm not risking my neck against it.\""])
+loadedStrings = Array[String](["\"It's you again.\"", "\"Yeah, I'm a warlock too, same as you.\"", "\"Don't expect me to give you any more help than I already have.\"", "\"There's a Grimmer about, and I'm not risking my neck against it.\""])
+
+[node name="TalkNode2" type="Node" parent="NPCs/NPC2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["\"...\"", "\"...Huh. You're a warlock too, aren't you?\"", "\"You don't look like you know where to go, though. Maybe try taking this.\""])
+nextNode = NodePath("../SkillUnlockNode")
+
+[node name="SkillUnlockNode" type="Node" parent="NPCs/NPC2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_f135g")
+nextNode = NodePath("../SoundNode2")
+
+[node name="SoundNode2" type="Node" parent="NPCs/NPC2" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/RewardSound")
+nextNode = NodePath("../TalkNode3")
+
+[node name="TalkNode3" type="Node" parent="NPCs/NPC2"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["[Obtained the spell 'Detect'!]", "\"You can tap the button on the right side of the screen to use that spell.\"", "\"It'll help you detect traces of magic. Good ones, and bad ones.\"", "\"Maybe it'll help keep you out of trouble...\""])
 
 [node name="StartCheckNode" type="Node" parent="NPCs" node_paths=PackedStringArray("nextNode")]
-script = ExtResource("8_5f0kj")
+script = ExtResource("72_hhpay")
 nextNode = NodePath("BranchNode")
 
 [node name="BranchNode" type="Node" parent="NPCs/StartCheckNode" node_paths=PackedStringArray("branchNodes")]
@@ -5047,17 +5481,28 @@ script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_CURSED_VILLAGER_CURED"])
 branchNodes = [null, NodePath("../HintNode")]
 
-[node name="HintNode" type="Node" parent="NPCs/StartCheckNode" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable")]
+[node name="HintNode" type="Node" parent="NPCs/StartCheckNode" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
 categoryId = "SnowCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../../NPC3/CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../DisableNode")
 
-[node name="NPC3" type="Sprite2D" parent="NPCs"]
+[node name="DisableNode" type="Node" parent="NPCs/StartCheckNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = []
+flowsToDisable = [NodePath("../../NPC3/CompassTarget2/SkillTrigger"), NodePath("../../NPC3/CompassTarget2/PingCircle/StartNode")]
+collidersToDisable = []
+
+[node name="NPC3" type="AnimatedSprite2D" parent="NPCs" node_paths=PackedStringArray("interactFlow", "flagIcon")]
 self_modulate = Color(0, 0.964752, 0.264303, 1)
 position = Vector2(734, 115)
-texture = ExtResource("13_dfi11")
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_SW"
+script = ExtResource("33_w6h0x")
+interactFlow = NodePath("BranchNode")
+flagIcon = NodePath("CompassTarget2/TalkFlag/ExclaimImage")
 
 [node name="CompassTarget2" type="Node2D" parent="NPCs/NPC3"]
 script = ExtResource("7_o88hy")
@@ -5072,13 +5517,18 @@ detectionCloseRange = 5.0
 position = Vector2(-2, 18)
 shape = SubResource("CircleShape2D_0ewa0")
 
-[node name="ApproachNode" type="Area2D" parent="NPCs/NPC3/CompassTarget2" node_paths=PackedStringArray("flagIcon", "nextNode")]
-script = ExtResource("8_5f0kj")
-activationTrigger = 2
-flagIcon = NodePath("../TalkFlag/ExclaimImage")
-nextNode = NodePath("../../BranchNode")
+[node name="ApproachNode" type="Area2D" parent="NPCs/NPC3/CompassTarget2"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC3/CompassTarget2/ApproachNode"]
+position = Vector2(-3, 13)
+shape = SubResource("CircleShape2D_v6xjs")
+
+[node name="SkillTrigger" type="Area2D" parent="NPCs/NPC3/CompassTarget2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+skillTriggerId = 1
+nextNode = NodePath("../../BranchNode2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC3/CompassTarget2/SkillTrigger"]
 position = Vector2(-3, 13)
 shape = SubResource("CircleShape2D_v6xjs")
 
@@ -5095,56 +5545,156 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="PingCircle" type="Sprite2D" parent="NPCs/NPC3/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC3/CompassTarget2/PingCircle/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MurmurSound")
+nextNode = NodePath("../BranchNode")
+
 [node name="BranchNode" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_CRYSTAL_CURSE_FOUND", "SM_CURSED_VILLAGER_CURED"])
-branchNodes = [NodePath("../TalkNode"), NodePath("../TalkNode2"), NodePath("../TalkNode3")]
+branchNodes = [NodePath("TalkNode"), NodePath("TalkNode2"), NodePath("TalkNode3")]
 
-[node name="TalkNode" type="Node" parent="NPCs/NPC3"]
+[node name="TalkNode" type="Node" parent="NPCs/NPC3/BranchNode"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Oh...my head...\"", "\"I don't feel so good...\""])
 
-[node name="TalkNode2" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("nextNode")]
+[node name="TalkNode2" type="Node" parent="NPCs/NPC3/BranchNode"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Oh...my head...\"", "\"I don't feel so good...\"", "You recognize the curse upon this unfortunate victim, and you think you can dispel it."])
-nextNode = NodePath("../BranchNode2")
+
+[node name="TalkNode3" type="Node" parent="NPCs/NPC3/BranchNode"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["\"Oh...?\"", "\"My head feels so clear now! I'm cured!\""])
 
 [node name="BranchNode2" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("22_smxi6")
+flagIds = Array[String](["SM_CRYSTAL_CURSE_FOUND"])
+branchNodes = [NodePath("DelayNode"), NodePath("DelayNode2")]
+
+[node name="DelayNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_ggega")
+timeToWait = 1.0
+nextNode = NodePath("../TalkNode")
+
+[node name="TalkNode" type="Node" parent="NPCs/NPC3/BranchNode2"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["You detect a curse here, but trying to remove it from a living person would be risky.", "Perhaps you can find a safer sample to practice on..."])
+
+[node name="DelayNode2" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_ggega")
+timeToWait = 1.0
+nextNode = NodePath("../TalkNode4")
+
+[node name="TalkNode4" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["You feel confident you can dispel this curse."])
+nextNode = NodePath("../ChoiceNode")
+
+[node name="ChoiceNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("10_2ewr3")
 choiceStrings = Array[String](["Yes", "No"])
-branchNodes = [NodePath("../TalkNode2A"), NodePath("../TalkNode2B")]
+branchNodes = [NodePath("../SoundNode"), NodePath("../TalkNode2B")]
 queryText = "Break the curse?"
 
-[node name="TalkNode2A" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("nextNode")]
+[node name="SoundNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../../Sounds/BreakSound")
+nextNode = NodePath("../TalkNode2A")
+
+[node name="TalkNode2A" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["You're able to safely remove the curse!"])
 nextNode = NodePath("../FlagNode")
 
-[node name="FlagNode" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("nextNode")]
+[node name="FlagNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("23_rrr5p")
 flagId = "SM_CURSED_VILLAGER_CURED"
+nextNode = NodePath("../DisableNode")
+
+[node name="DisableNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable", "nextNode")]
+script = ExtResource("31_756l3")
+targetsToHide = []
+flowsToDisable = [NodePath("../../CompassTarget2/SkillTrigger"), NodePath("../../CompassTarget2/PingCircle/StartNode")]
+collidersToDisable = []
 nextNode = NodePath("../HintNode")
 
-[node name="HintNode" type="Node" parent="NPCs/NPC3" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
+[node name="HintNode" type="Node" parent="NPCs/NPC3/BranchNode2" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
 categoryId = "SnowCurse"
 hintModifier = 1
-targetsToDisable = [NodePath("../CompassTarget2")]
+targetsToDisable = [NodePath("../../CompassTarget2")]
 targetsToEnable = []
-nextNode = NodePath("../TalkNode3")
+nextNode = NodePath("../../BranchNode/TalkNode3")
 
-[node name="TalkNode2B" type="Node" parent="NPCs/NPC3"]
+[node name="TalkNode2B" type="Node" parent="NPCs/NPC3/BranchNode2"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["You don't feel up to curse removal right now."])
 
-[node name="TalkNode3" type="Node" parent="NPCs/NPC3"]
-script = ExtResource("11_b104c")
-loadedStrings = Array[String](["\"Oh...?\"", "\"My head feels so clear now! I'm cured!\""])
-
-[node name="NPC4" type="Sprite2D" parent="NPCs"]
+[node name="NPC4" type="AnimatedSprite2D" parent="NPCs" node_paths=PackedStringArray("interactFlow", "flagIcon")]
 self_modulate = Color(1, 1, 0, 1)
 position = Vector2(204, 381)
-texture = ExtResource("33_caknk")
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_NE"
+script = ExtResource("33_w6h0x")
+interactFlow = NodePath("SoundNode")
+flagIcon = NodePath("TalkFlag/ExclaimImage")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NPCs/NPC4"]
 
@@ -5152,11 +5702,7 @@ texture = ExtResource("33_caknk")
 position = Vector2(-2, 18)
 shape = SubResource("CircleShape2D_0ewa0")
 
-[node name="ApproachNode" type="Area2D" parent="NPCs/NPC4" node_paths=PackedStringArray("flagIcon", "nextNode")]
-script = ExtResource("8_5f0kj")
-activationTrigger = 2
-flagIcon = NodePath("../TalkFlag/ExclaimImage")
-nextNode = NodePath("../TalkNode")
+[node name="ApproachNode" type="Area2D" parent="NPCs/NPC4"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC4/ApproachNode"]
 position = Vector2(-3, 13)
@@ -5175,6 +5721,11 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="SoundNode" type="Node" parent="NPCs/NPC4" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MurmurSound")
+nextNode = NodePath("../TalkNode")
+
 [node name="TalkNode" type="Node" parent="NPCs/NPC4" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Hey, I can help you with save files and other game operations. What do you want to do?\""])
@@ -5182,8 +5733,8 @@ nextNode = NodePath("../ChoiceNode")
 
 [node name="ChoiceNode" type="Node" parent="NPCs/NPC4" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("10_2ewr3")
-choiceStrings = Array[String](["Save game", "Erase save data", "Quit game", "Back"])
-branchNodes = [NodePath("SaveNode"), NodePath("ClearNode"), NodePath("QuitNode"), NodePath("BackNode")]
+choiceStrings = Array[String](["Save game", "Erase save data", "Restart game", "Back"])
+branchNodes = [NodePath("SaveNode"), NodePath("ClearNode"), NodePath("BlackCircleNode"), NodePath("BackNode")]
 queryText = "What would you like to do?"
 
 [node name="SaveNode" type="Node" parent="NPCs/NPC4/ChoiceNode" node_paths=PackedStringArray("nextNode")]
@@ -5203,9 +5754,17 @@ nextNode = NodePath("../TalkNode2")
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Save data has been reset!\""])
 
-[node name="QuitNode" type="Node" parent="NPCs/NPC4/ChoiceNode"]
-script = ExtResource("32_kieqf")
-sysOp = 3
+[node name="BlackCircleNode" type="Node" parent="NPCs/NPC4/ChoiceNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../../../../PlayerWitch/CloseCircle")
+changeSize = true
+goalSize = Vector2(15, 15)
+timeToGoal = 1.0
+nextNode = NodePath("../SceneChangeNode")
+
+[node name="SceneChangeNode" type="Node" parent="NPCs/NPC4/ChoiceNode"]
+script = ExtResource("36_t8lcq")
+pathToLoad = "res://Scenes/DemoStage2.tscn"
 
 [node name="BackNode" type="Node" parent="NPCs/NPC4/ChoiceNode"]
 script = ExtResource("11_b104c")
@@ -5251,7 +5810,6 @@ script = ExtResource("8_5f0kj")
 activationTrigger = 2
 flagIcon = NodePath("../TalkFlag/ExclaimImage")
 nextNode = NodePath("../../TalkNode")
-enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC8/CompassTarget2/ApproachNode"]
 position = Vector2(-3, 13)
@@ -5271,6 +5829,62 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="PingCircleD" type="Sprite2D" parent="NPCs/NPC8/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC8/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
 [node name="TalkNode" type="Node" parent="NPCs/NPC8" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Help...is what you're going to need, heheheh...\"", "\"Did you think there was someone here to save?\"", "\"HA! That's funny.\"", "\"Say, how about we play a game?\"", "\"If you can find me again in less than FIVE seconds, I won't put a curse on you!\"", "\"Ready? Go!\""])
@@ -5286,9 +5900,14 @@ nextNode = NodePath("../FlowHide")
 
 [node name="FlowHide" type="Node" parent="NPCs/NPC8" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable", "nextNode")]
 script = ExtResource("31_756l3")
-targetsToHide = [NodePath("../CompassTarget2/TalkFlag")]
-flowsToDisable = [NodePath("../CompassTarget2/ApproachNode")]
-collidersToDisable = [NodePath("../CompassTarget2/StaticBody2D/CollisionShape2D"), NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
+targetsToHide = []
+flowsToDisable = [NodePath("../CompassTarget2/ApproachNode"), NodePath("../CompassTarget2/PingCircleD/StartNode")]
+collidersToDisable = []
+nextNode = NodePath("../SoundNode")
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC8" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../FlowFade")
 
 [node name="FlowFade" type="Node" parent="NPCs/NPC8" node_paths=PackedStringArray("targetSprite", "nextNode")]
@@ -5297,13 +5916,12 @@ targetSprite = NodePath("..")
 changeAlpha = true
 timeToGoal = 0.5
 nextNode = NodePath("../FlowHide2")
-interruptGameplay = false
 
 [node name="FlowHide2" type="Node" parent="NPCs/NPC8" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
 flowsToDisable = []
-collidersToDisable = []
+collidersToDisable = [NodePath("../CompassTarget2/StaticBody2D/CollisionShape2D"), NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
 
 [node name="StartCheckNode2" type="Node" parent="NPCs" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("8_5f0kj")
@@ -5325,7 +5943,7 @@ nextNode = NodePath("../FlowHide")
 [node name="FlowHide" type="Node" parent="NPCs/StartCheckNode2" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("../../NPC5")]
-flowsToDisable = [NodePath("../../NPC5/CompassTargetNPC5/ApproachNode"), NodePath("../../../Decorations/ForestEntrance")]
+flowsToDisable = [NodePath("../../NPC5/CompassTargetNPC5/ApproachNode"), NodePath("../../NPC5/CompassTargetNPC5/PingCircleD/StartNode")]
 collidersToDisable = []
 
 [node name="NPC5" type="Sprite2D" parent="NPCs"]
@@ -5350,12 +5968,74 @@ interruptGameplay = false
 position = Vector2(-96, 41)
 shape = SubResource("CircleShape2D_tff26")
 
+[node name="PingCircleD" type="Sprite2D" parent="NPCs/NPC5/CompassTargetNPC5"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC5/CompassTargetNPC5/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
 [node name="FlowCompassUpdate" type="Node" parent="NPCs/NPC5" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
 categoryId = "ForestCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../CompassTargetNPC5")]
 targetsToEnable = []
+nextNode = NodePath("../SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC5" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../FlowFade")
 interruptGameplay = false
 
@@ -5370,7 +6050,7 @@ interruptGameplay = false
 [node name="FlowHide" type="Node" parent="NPCs/NPC5" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
-flowsToDisable = [NodePath("../CompassTargetNPC5/ApproachNode")]
+flowsToDisable = [NodePath("../CompassTargetNPC5/ApproachNode"), NodePath("../CompassTargetNPC5/PingCircleD/StartNode")]
 collidersToDisable = []
 interruptGameplay = false
 
@@ -5379,7 +6059,7 @@ script = ExtResource("31_5ak6c")
 categoryId = "ForestCurse"
 hintsToActivate = 1
 targetsToShow = [NodePath("../NPC6")]
-flowsToEnable = [NodePath("../NPC6/CompassTarget2/ApproachNode")]
+flowsToEnable = [NodePath("../NPC6/CompassTarget2/ApproachNode"), NodePath("../NPC6/CompassTarget2/PingCircleD/StartNode")]
 collidersToEnable = [NodePath("../NPC6/CompassTarget2/ApproachNode/CollisionShape2D")]
 nextNode = NodePath("FlowCompassUpdate")
 
@@ -5407,12 +6087,68 @@ script = ExtResource("8_5f0kj")
 activationTrigger = 3
 nextNode = NodePath("../../FlowCompassUpdate")
 interruptGameplay = false
-enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC6/CompassTarget2/ApproachNode"]
 position = Vector2(-59, 5)
 shape = SubResource("CircleShape2D_tff26")
 disabled = true
+
+[node name="PingCircleD" type="Sprite2D" parent="NPCs/NPC6/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+enabled = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC6/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="FlowCompassUpdate" type="Node" parent="NPCs/NPC6" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
@@ -5420,6 +6156,12 @@ categoryId = "ForestCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC6" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../FlowFade")
 interruptGameplay = false
 
@@ -5434,8 +6176,8 @@ interruptGameplay = false
 [node name="FlowHide" type="Node" parent="NPCs/NPC6" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
-flowsToDisable = [NodePath("../CompassTarget2/ApproachNode")]
-collidersToDisable = []
+flowsToDisable = [NodePath("../CompassTarget2/ApproachNode"), NodePath("../CompassTarget2/PingCircleD")]
+collidersToDisable = [NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
 interruptGameplay = false
 
 [node name="RevealNode2" type="Node" parent="NPCs" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
@@ -5471,12 +6213,67 @@ script = ExtResource("8_5f0kj")
 activationTrigger = 3
 nextNode = NodePath("../../FlowCompassUpdate")
 interruptGameplay = false
-enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC7/CompassTarget2/ApproachNode"]
 position = Vector2(-52, -17)
 shape = SubResource("CircleShape2D_tff26")
 disabled = true
+
+[node name="PingCircleD" type="Sprite2D" parent="NPCs/NPC7/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC7/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="FlowCompassUpdate" type="Node" parent="NPCs/NPC7" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
@@ -5484,6 +6281,12 @@ categoryId = "ForestCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../SoundNode")
+interruptGameplay = false
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC7" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../FlowFade")
 interruptGameplay = false
 
@@ -5498,8 +6301,8 @@ interruptGameplay = false
 [node name="FlowHide" type="Node" parent="NPCs/NPC7" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
-flowsToDisable = [NodePath("../CompassTarget2/ApproachNode")]
-collidersToDisable = []
+flowsToDisable = [NodePath("../CompassTarget2/ApproachNode"), NodePath("../CompassTarget2/PingCircleD/StartNode")]
+collidersToDisable = [NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
 interruptGameplay = false
 
 [node name="RevealNode4" type="Node" parent="NPCs" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
@@ -5536,12 +6339,67 @@ startDisabled = true
 script = ExtResource("8_5f0kj")
 activationTrigger = 3
 nextNode = NodePath("../../TalkNode")
-enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC9/CompassTarget2/ApproachNode"]
 position = Vector2(-3, 13)
 shape = SubResource("CircleShape2D_v6xjs")
 disabled = true
+
+[node name="PingCircleD" type="Sprite2D" parent="NPCs/NPC9/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC9/CompassTarget2/PingCircleD/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
 
 [node name="TalkNode" type="Node" parent="NPCs/NPC9" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
@@ -5554,6 +6412,11 @@ categoryId = "SnowCurse"
 hintModifier = 1
 targetsToDisable = [NodePath("../CompassTarget2")]
 targetsToEnable = []
+nextNode = NodePath("../SoundNode")
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC9" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../FlowFade")
 
 [node name="FlowFade" type="Node" parent="NPCs/NPC9" node_paths=PackedStringArray("targetSprite", "nextNode")]
@@ -5562,29 +6425,31 @@ targetSprite = NodePath("..")
 changeAlpha = true
 timeToGoal = 0.5
 nextNode = NodePath("../FlowHide")
-interruptGameplay = false
 
 [node name="FlowHide" type="Node" parent="NPCs/NPC9" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable", "nextNode")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
-flowsToDisable = [NodePath("../CompassTarget2/ApproachNode")]
+flowsToDisable = [NodePath("../CompassTarget2/ApproachNode"), NodePath("../CompassTarget2/PingCircleD/StartNode")]
 collidersToDisable = [NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
 nextNode = NodePath("../FlagNode")
-interruptGameplay = false
 
 [node name="FlagNode" type="Node" parent="NPCs/NPC9"]
 script = ExtResource("23_rrr5p")
 flagId = "SM_FOREST_CURSE_RELEASED"
-interruptGameplay = false
 
 [node name="RevealNode5" type="Node" parent="NPCs" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
 script = ExtResource("31_5ak6c")
 categoryId = "SnowCurse"
 hintsToActivate = 3
 targetsToShow = [NodePath("../NPC10")]
-flowsToEnable = [NodePath("../NPC10/CompassTarget2/ApproachNode")]
-collidersToEnable = [NodePath("../NPC10/CompassTarget2/ApproachNode/CollisionShape2D"), NodePath("../NPC10/CompassTarget2/StaticBody2D/CollisionShape2D")]
-nextNode = NodePath("FlowCompassUpdate")
+flowsToEnable = [NodePath("../NPC10/CompassTarget2/SkillTrigger")]
+collidersToEnable = [NodePath("../NPC10/CompassTarget2/StaticBody2D/CollisionShape2D"), NodePath("../NPC10/CompassTarget2/ApproachNode/CollisionShape2D")]
+nextNode = NodePath("DelayNode")
+
+[node name="DelayNode" type="Node" parent="NPCs/RevealNode5" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_ggega")
+timeToWait = 1.0
+nextNode = NodePath("../FlowCompassUpdate")
 
 [node name="FlowCompassUpdate" type="Node" parent="NPCs/RevealNode5" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
 script = ExtResource("24_7qhs8")
@@ -5606,11 +6471,16 @@ nextNode = NodePath("../FlagNode")
 script = ExtResource("23_rrr5p")
 flagId = "SM_MONSTER_TRACKED"
 
-[node name="NPC10" type="Sprite2D" parent="NPCs"]
+[node name="NPC10" type="AnimatedSprite2D" parent="NPCs" node_paths=PackedStringArray("interactFlow", "flagIcon")]
 visible = false
 self_modulate = Color(0, 0, 0, 1)
 position = Vector2(-1658, 249)
-texture = ExtResource("33_caknk")
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_NE"
+script = ExtResource("33_w6h0x")
+interactFlow = NodePath("BranchNode")
+flagIcon = NodePath("CompassTarget2/TalkFlag/ExclaimImage")
+trackActively = true
 
 [node name="CompassTarget2" type="Node2D" parent="NPCs/NPC10"]
 script = ExtResource("7_o88hy")
@@ -5628,17 +6498,22 @@ position = Vector2(-2, 18)
 shape = SubResource("CircleShape2D_0ewa0")
 disabled = true
 
-[node name="ApproachNode" type="Area2D" parent="NPCs/NPC10/CompassTarget2" node_paths=PackedStringArray("flagIcon", "nextNode")]
-script = ExtResource("8_5f0kj")
-activationTrigger = 2
-flagIcon = NodePath("../TalkFlag")
-nextNode = NodePath("../../BranchNode")
-enabled = false
+[node name="ApproachNode" type="Area2D" parent="NPCs/NPC10/CompassTarget2"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC10/CompassTarget2/ApproachNode"]
 position = Vector2(-3, 13)
 shape = SubResource("CircleShape2D_v6xjs")
 disabled = true
+
+[node name="SkillTrigger" type="Area2D" parent="NPCs/NPC10/CompassTarget2" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+skillTriggerId = 2
+nextNode = NodePath("../../DelayNode")
+enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC10/CompassTarget2/SkillTrigger"]
+position = Vector2(-3, 13)
+shape = SubResource("CircleShape2D_v6xjs")
 
 [node name="TalkFlag" type="Node2D" parent="NPCs/NPC10/CompassTarget2"]
 position = Vector2(0, -73)
@@ -5653,6 +6528,62 @@ texture = ExtResource("9_68yec")
 shape = SubResource("CapsuleShape2D_3m43n")
 debug_color = Color(0.667454, 0.510701, 0, 0.42)
 
+[node name="PingCircleE" type="Sprite2D" parent="NPCs/NPC10/CompassTarget2"]
+visible = false
+self_modulate = Color(1, 0.345098, 0, 0.360784)
+z_index = 10
+texture = ExtResource("37_w6h0x")
+
+[node name="StartNode" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("73_dwkrk")
+triggerOnlyWithinRange = false
+nextNode = NodePath("ShowNode")
+interruptGameplay = false
+
+[node name="ShowNode" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE/StartNode" node_paths=PackedStringArray("targetsToShow", "flowsToEnable", "collidersToEnable", "nextNode")]
+script = ExtResource("14_hifwv")
+targetsToShow = [NodePath("../..")]
+flowsToEnable = []
+collidersToEnable = []
+nextNode = NodePath("../SkillCircleRefresh")
+interruptGameplay = false
+
+[node name="SkillCircleRefresh" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+changeAlpha = true
+goalAlpha = 0.36
+nextNode = NodePath("../SkillCircleNode")
+interruptGameplay = false
+
+[node name="SkillCircleNode" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(0.5, 0.5)
+startDimensions = Vector2(0, 0)
+timeToGoal = 0.3
+nextNode = NodePath("../SkillCircleNode2")
+interruptGameplay = false
+
+[node name="SkillCircleNode2" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE/StartNode" node_paths=PackedStringArray("targetSprite", "nextNode")]
+script = ExtResource("36_jtprg")
+targetSprite = NodePath("../..")
+changeSize = true
+goalSize = Vector2(1, 1)
+changeAlpha = true
+timeToGoal = 0.3
+nextNode = NodePath("../HideNode")
+interruptGameplay = false
+
+[node name="HideNode" type="Node" parent="NPCs/NPC10/CompassTarget2/PingCircleE/StartNode" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable")]
+script = ExtResource("31_756l3")
+targetsToHide = [NodePath("../..")]
+flowsToDisable = []
+collidersToDisable = []
+interruptGameplay = false
+
 [node name="BranchNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("branchNodes")]
 script = ExtResource("22_smxi6")
 flagIds = Array[String](["SM_SWORD_TAKEN"])
@@ -5661,6 +6592,11 @@ branchNodes = [NodePath("../TalkNode"), NodePath("../TalkNode2")]
 [node name="TalkNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Haha! You actually followed me out here while still suffering from my curse?\"", "\"What arrogance! You're no match for me like that!\"", "\"Get out of my sight.\""])
+nextNode = NodePath("../SoundNode")
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/LaughSound")
 nextNode = NodePath("../BlackCircleNode")
 
 [node name="BlackCircleNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("targetSprite", "nextNode")]
@@ -5675,9 +6611,18 @@ nextNode = NodePath("../SceneChangeNode")
 script = ExtResource("36_t8lcq")
 pathToLoad = "res://Scenes/DemoStage1.tscn"
 
-[node name="TalkNode2" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
+[node name="TalkNode2" type="Node" parent="NPCs/NPC10"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["\"Haha! You actually chased after me!\"", "\"Wait... Is that...the power of the sacred sword?\"", "\"But how?!\""])
+
+[node name="DelayNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_ggega")
+timeToWait = 1.0
+nextNode = NodePath("../TalkNode5")
+
+[node name="TalkNode5" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["You feel the power of the sacred sword's blessing flowing through you... The time has come to put an end to this evil."])
 nextNode = NodePath("../ChoiceNode")
 
 [node name="ChoiceNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("branchNodes")]
@@ -5689,8 +6634,8 @@ queryText = "Exorcise the Grimmer?"
 [node name="FlowHide" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("targetsToHide", "flowsToDisable", "collidersToDisable", "nextNode")]
 script = ExtResource("31_756l3")
 targetsToHide = [NodePath("..")]
-flowsToDisable = [NodePath("../CompassTarget2/ApproachNode")]
-collidersToDisable = [NodePath("../CompassTarget2/StaticBody2D/CollisionShape2D"), NodePath("../CompassTarget2/ApproachNode/CollisionShape2D")]
+flowsToDisable = [NodePath("../CompassTarget2/SkillTrigger"), NodePath("../CompassTarget2/PingCircleE/StartNode")]
+collidersToDisable = [NodePath("../CompassTarget2/ApproachNode/CollisionShape2D"), NodePath("../CompassTarget2/StaticBody2D/CollisionShape2D")]
 nextNode = NodePath("../CompassNode")
 
 [node name="CompassNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("targetsToDisable", "targetsToEnable", "nextNode")]
@@ -5702,22 +6647,122 @@ nextNode = NodePath("../FlagNode")
 [node name="FlagNode" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("23_rrr5p")
 flagId = "SM_MONSTER_DEFEATED"
+nextNode = NodePath("../SoundNode3")
+
+[node name="SoundNode3" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/BreakSound")
 nextNode = NodePath("../TalkNode3")
 
-[node name="TalkNode3" type="Node" parent="NPCs/NPC10"]
+[node name="TalkNode3" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("nextNode")]
 script = ExtResource("11_b104c")
-loadedStrings = Array[String](["You gather your power and banish the Grimmer's evil from this world.", "This area will be a safer place now!"])
+loadedStrings = Array[String](["You gather your power and banish the Grimmer's evil from this world."])
+nextNode = NodePath("../SoundNode2")
+
+[node name="SoundNode2" type="Node" parent="NPCs/NPC10" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/RewardSound")
+nextNode = NodePath("../TalkNode6")
+
+[node name="TalkNode6" type="Node" parent="NPCs/NPC10"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["This area will be a safer place now!"])
 
 [node name="TalkNode4" type="Node" parent="NPCs/NPC10"]
 script = ExtResource("11_b104c")
 loadedStrings = Array[String](["You don't feel ready to put an end to things yet."])
 
+[node name="NPC11" type="AnimatedSprite2D" parent="NPCs" node_paths=PackedStringArray("interactFlow", "flagIcon")]
+self_modulate = Color(0, 1, 0, 1)
+y_sort_enabled = true
+position = Vector2(1118, 1835)
+sprite_frames = SubResource("SpriteFrames_n3gaq")
+animation = &"stand_NE"
+script = ExtResource("33_w6h0x")
+interactFlow = NodePath("SoundNode")
+flagIcon = NodePath("TalkFlag/ExclaimImage")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NPCs/NPC11"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC11/StaticBody2D"]
+position = Vector2(-2, 18)
+shape = SubResource("CircleShape2D_0ewa0")
+
+[node name="ApproachZone" type="Area2D" parent="NPCs/NPC11"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC11/ApproachZone"]
+position = Vector2(-3, 13)
+shape = SubResource("CircleShape2D_v6xjs")
+
+[node name="TalkFlag" type="Node2D" parent="NPCs/NPC11"]
+position = Vector2(0, -73)
+
+[node name="ExclaimImage" type="Sprite2D" parent="NPCs/NPC11/TalkFlag"]
+scale = Vector2(0.185, 0.185)
+texture = ExtResource("9_68yec")
+
+[node name="Area2D" type="Area2D" parent="NPCs/NPC11/TalkFlag"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/NPC11/TalkFlag/Area2D"]
+shape = SubResource("CapsuleShape2D_3m43n")
+debug_color = Color(0.667454, 0.510701, 0, 0.42)
+
+[node name="SoundNode" type="Node" parent="NPCs/NPC11" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/MurmurSound")
+nextNode = NodePath("../BranchNode")
+
+[node name="BranchNode" type="Node" parent="NPCs/NPC11" node_paths=PackedStringArray("branchNodes")]
+script = ExtResource("22_smxi6")
+flagIds = Array[String](["SECOND_SPELL_UNLOCKED"])
+branchNodes = [NodePath("../TalkNode"), NodePath("../TalkNode2")]
+
+[node name="TalkNode" type="Node" parent="NPCs/NPC11" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["\"You here for crystals too? There's a lot of good ones here!\"", "\"Except, one of them... It makes me nervous...\"", "\"I found this spell that can get rid of curses, or so I hear, but I don't know how to use it.\"", "\"Maybe you can figure it out!\""])
+nextNode = NodePath("../SkillUnlockNode")
+
+[node name="SkillUnlockNode" type="Node" parent="NPCs/NPC11" node_paths=PackedStringArray("nextNode")]
+script = ExtResource("75_f135g")
+unlockSkill = 1
+nextNode = NodePath("../SoundNode2")
+
+[node name="SoundNode2" type="Node" parent="NPCs/NPC11" node_paths=PackedStringArray("soundEffect", "nextNode")]
+script = ExtResource("76_swenw")
+soundEffect = NodePath("../../../Sounds/RewardSound")
+nextNode = NodePath("../TalkNode3")
+
+[node name="TalkNode3" type="Node" parent="NPCs/NPC11"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["[Obtained the spell 'Dispel'!]"])
+
+[node name="TalkNode2" type="Node" parent="NPCs/NPC11"]
+script = ExtResource("11_b104c")
+loadedStrings = Array[String](["\"If you've got more than one spell, I hear you can hold down the spell button to open up a menu and pick which spell you have set.\"", "\"Good luck!\""])
+
 [node name="UILayer" parent="." instance=ExtResource("12_g1pbf")]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("75_acuki")
-autoplay = true
-parameters/looping = true
+[node name="Sounds" type="Node" parent="."]
+
+[node name="MurmurSound" type="AudioStreamPlayer" parent="Sounds"]
+process_mode = 3
+stream = ExtResource("81_f135g")
+
+[node name="LaughSound" type="AudioStreamPlayer" parent="Sounds"]
+process_mode = 3
+stream = ExtResource("83_ry7k6")
+
+[node name="MagicSound" type="AudioStreamPlayer" parent="Sounds"]
+process_mode = 3
+stream = ExtResource("84_lgfmc")
+
+[node name="RewardSound" type="AudioStreamPlayer" parent="Sounds"]
+process_mode = 3
+stream = ExtResource("85_pnbpw")
+
+[node name="BreakSound" type="AudioStreamPlayer" parent="Sounds"]
+process_mode = 3
+stream = ExtResource("86_f2oga")
 
 [connection signal="body_entered" from="Decorations/SwordInStone/CompassTarget2/ApproachNode" to="Decorations/SwordInStone/CompassTarget2/ApproachNode" method="OnBodyEntered"]
 [connection signal="body_exited" from="Decorations/SwordInStone/CompassTarget2/ApproachNode" to="Decorations/SwordInStone/CompassTarget2/ApproachNode" method="OnBodyExited"]
@@ -5726,6 +6771,8 @@ parameters/looping = true
 [connection signal="body_entered" from="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" to="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" method="OnBodyEntered"]
 [connection signal="body_exited" from="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" to="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" method="OnBodyExited"]
 [connection signal="input_event" from="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" to="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" method="OnInputEvent"]
+[connection signal="body_entered" from="Decorations/Cave-sliced28/CompassTarget2/SkillTrigger" to="Decorations/Cave-sliced28/CompassTarget2/SkillTrigger" method="OnBodyEntered"]
+[connection signal="body_exited" from="Decorations/Cave-sliced28/CompassTarget2/SkillTrigger" to="Decorations/Cave-sliced28/CompassTarget2/SkillTrigger" method="OnBodyExited"]
 [connection signal="input_event" from="Decorations/Cave-sliced28/CompassTarget2/TalkFlag/Area2D" to="Decorations/Cave-sliced28/CompassTarget2/ApproachNode" method="OnInputEvent"]
 [connection signal="body_entered" from="Decorations/Cave-sliced32/ApproachNode" to="Decorations/Cave-sliced32/ApproachNode" method="OnBodyEntered"]
 [connection signal="body_exited" from="Decorations/Cave-sliced32/ApproachNode" to="Decorations/Cave-sliced32/ApproachNode" method="OnBodyExited"]
@@ -5742,22 +6789,24 @@ parameters/looping = true
 [connection signal="body_entered" from="Decorations/ForestEntrance" to="Decorations/ForestEntrance" method="OnBodyEntered"]
 [connection signal="body_exited" from="Decorations/ForestEntrance" to="Decorations/ForestEntrance" method="OnBodyExited"]
 [connection signal="input_event" from="Decorations/ForestEntrance" to="Decorations/ForestEntrance" method="OnInputEvent"]
-[connection signal="body_entered" from="NPCs/NPC1/ApproachNode" to="NPCs/NPC1" method="OnBodyEntered"]
-[connection signal="body_exited" from="NPCs/NPC1/ApproachNode" to="NPCs/NPC1" method="OnBodyExited"]
-[connection signal="input_event" from="NPCs/NPC1/ApproachNode" to="NPCs/NPC1" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC1/ApproachZone" to="NPCs/NPC1" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC1/ApproachZone" to="NPCs/NPC1" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC1/ApproachZone" to="NPCs/NPC1" method="OnInputEvent"]
 [connection signal="input_event" from="NPCs/NPC1/TalkFlag/Area2D" to="NPCs/NPC1" method="OnInputEvent"]
-[connection signal="body_entered" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2/CompassTarget2/ApproachNode" method="OnBodyEntered"]
-[connection signal="body_exited" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2/CompassTarget2/ApproachNode" method="OnBodyExited"]
-[connection signal="input_event" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="input_event" from="NPCs/NPC2/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC2/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="body_entered" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3/CompassTarget2/ApproachNode" method="OnBodyEntered"]
-[connection signal="body_exited" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3/CompassTarget2/ApproachNode" method="OnBodyExited"]
-[connection signal="input_event" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="input_event" from="NPCs/NPC3/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC3/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="body_entered" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4/ApproachNode" method="OnBodyEntered"]
-[connection signal="body_exited" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4/ApproachNode" method="OnBodyExited"]
-[connection signal="input_event" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4/ApproachNode" method="OnInputEvent"]
-[connection signal="input_event" from="NPCs/NPC4/TalkFlag/Area2D" to="NPCs/NPC4/ApproachNode" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC2/CompassTarget2/ApproachNode" to="NPCs/NPC2" method="OnInputEvent"]
+[connection signal="input_event" from="NPCs/NPC2/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC2" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC3/CompassTarget2/ApproachNode" to="NPCs/NPC3" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC3/CompassTarget2/SkillTrigger" to="NPCs/NPC3/CompassTarget2/SkillTrigger" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC3/CompassTarget2/SkillTrigger" to="NPCs/NPC3/CompassTarget2/SkillTrigger" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC3/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC3" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC4/ApproachNode" to="NPCs/NPC4" method="OnInputEvent"]
+[connection signal="input_event" from="NPCs/NPC4/TalkFlag/Area2D" to="NPCs/NPC4" method="OnInputEvent"]
 [connection signal="body_entered" from="NPCs/NPC8/CompassTarget2/ApproachNode" to="NPCs/NPC8/CompassTarget2/ApproachNode" method="OnBodyEntered"]
 [connection signal="body_exited" from="NPCs/NPC8/CompassTarget2/ApproachNode" to="NPCs/NPC8/CompassTarget2/ApproachNode" method="OnBodyExited"]
 [connection signal="input_event" from="NPCs/NPC8/CompassTarget2/ApproachNode" to="NPCs/NPC8/CompassTarget2/ApproachNode" method="OnInputEvent"]
@@ -5774,7 +6823,13 @@ parameters/looping = true
 [connection signal="body_entered" from="NPCs/NPC9/CompassTarget2/ApproachNode" to="NPCs/NPC9/CompassTarget2/ApproachNode" method="OnBodyEntered"]
 [connection signal="body_exited" from="NPCs/NPC9/CompassTarget2/ApproachNode" to="NPCs/NPC9/CompassTarget2/ApproachNode" method="OnBodyExited"]
 [connection signal="input_event" from="NPCs/NPC9/CompassTarget2/ApproachNode" to="NPCs/NPC9/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="body_entered" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10/CompassTarget2/ApproachNode" method="OnBodyEntered"]
-[connection signal="body_exited" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10/CompassTarget2/ApproachNode" method="OnBodyExited"]
-[connection signal="input_event" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10/CompassTarget2/ApproachNode" method="OnInputEvent"]
-[connection signal="input_event" from="NPCs/NPC10/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC10/CompassTarget2/ApproachNode" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC10/CompassTarget2/ApproachNode" to="NPCs/NPC10" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC10/CompassTarget2/SkillTrigger" to="NPCs/NPC10/CompassTarget2/SkillTrigger" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC10/CompassTarget2/SkillTrigger" to="NPCs/NPC10/CompassTarget2/SkillTrigger" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC10/CompassTarget2/TalkFlag/Area2D" to="NPCs/NPC10" method="OnInputEvent"]
+[connection signal="body_entered" from="NPCs/NPC11/ApproachZone" to="NPCs/NPC11" method="OnBodyEntered"]
+[connection signal="body_exited" from="NPCs/NPC11/ApproachZone" to="NPCs/NPC11" method="OnBodyExited"]
+[connection signal="input_event" from="NPCs/NPC11/ApproachZone" to="NPCs/NPC11" method="OnInputEvent"]
+[connection signal="input_event" from="NPCs/NPC11/TalkFlag/Area2D" to="NPCs/NPC11" method="OnInputEvent"]
